@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>Peach Radar 4.0 · 美妆内容分析工作台</title><style>*{box-sizing:border-box}body{margin:0;color:#192139;background:#f6f7fb;font:16px/1.55 "Inter","Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;--ink:#1c233a;--dim:#68748a;--line:#e6e9f1;--vio:#5d55e8;--pale:#f0efff;--rail:217px}button,input,select,textarea{font:inherit;color:inherit;max-width:100%}button,select,a{cursor:pointer}button,a{transition:.16s}button{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:white;border:1px solid #dee2ed;border-radius:8px;min-height:37px;padding:7px 14px;font-size:14px;font-weight:500;white-space:nowrap}button:hover,a:hover{color:var(--vio);border-color:#c4c1fa;background:#f6f5ff}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #bcb6ff}button:disabled{opacity:.55;cursor:default}svg{vertical-align:middle;flex:none}p,h1,h2,h3,h4{margin:0}h1{font-size:26px;letter-spacing:-.6px;line-height:1.35}h2{font-size:17px;letter-spacing:-.2px}h3{font-size:16px}small,.tiny{color:var(--dim);font-size:13px}a{text-decoration:none;color:var(--vio)}.row,.spread,.inline{display:flex;align-items:center;gap:12px}.spread{justify-content:space-between}.wrap{flex-wrap:wrap}.gap{gap:7px}.end{margin-left:auto}.primary{background:var(--vio);color:white;border-color:var(--vio);box-shadow:0 2px 4px #5347f21a}.primary:hover{background:#4942ce;color:white}.quiet,.link,.icon{border:0;background:transparent;color:var(--dim);padding:4px;min-height:30px}.link{color:var(--vio);font-weight:500}.icon{border-radius:7px;width:33px;height:33px}.sub{font-size:14px;color:var(--dim)}.num{font-variant-numeric:tabular-nums;font-family:Inter,"Segoe UI",Arial,sans-serif}.tag,.chip{font-size:13px;display:inline-flex;align-items:center;gap:5px;line-height:1.5;padding:3px 9px;border-radius:6px;background:var(--pale);color:#584ed4;white-space:nowrap}.tag{background:#f3f5f9;color:#58667b}.sage{background:#e4f9f3;color:#147963}.gold{background:#fff2e0;color:#a36312}.rose{color:#d54568;background:#fff0f3}.brand{display:flex;align-items:center;gap:10px;font:bold 21px/1.1 "Segoe UI",Arial;letter-spacing:-.9px;padding:0 7px;height:74px;white-space:nowrap}.brand em{font-style:normal;color:var(--vio)}aside{width:var(--rail);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:30;border-right:1px solid var(--line);padding:0 16px;background:white;overflow:auto}.sectionName{font-size:13px;color:#8892a6;margin:26px 13px 9px}.nav{width:100%;justify-content:flex-start;gap:13px;border:none;min-height:45px;margin-bottom:5px;padding:10px 15px;color:#536078;font-size:15px;border-radius:9px}.nav.active{color:#5549dd;font-weight:650;background:#eeedff}.nav.active svg{stroke-width:2}.nav .badge{margin-left:auto;font-size:12px;background:#efedff;color:#5f53d9;padding:0 6px;border-radius:5px}.railFoot{margin-top:auto;padding-top:30px}.profile{display:flex;gap:11px;align-items:center;border-top:1px solid var(--line);padding:19px 8px;font-size:14px}.avatar,.sym{display:inline-grid;place-items:center;border-radius:50%;width:33px;height:33px;font-size:14px;font-weight:650;flex:none;background:var(--pale);color:var(--vio)}.profile small{font-size:12px;display:block}.profile .avatar{background:#222a46;color:white;width:36px;height:36px}.railFoot .nav{font-size:14px;margin:0 0 8px}#shell{margin-left:var(--rail)}header{height:65px;border-bottom:1px solid var(--line);background:#fff;display:flex;align-items:center;padding:0 32px;gap:16px}.crumb{font-size:14px;color:#798398;gap:11px}.crumb strong{color:#252e47;font-weight:550}.search{background:#f7f8fc;border:1px solid #edf0f5;padding:6px 10px;min-width:220px;justify-content:flex-start;gap:9px;color:#7f899a;font-size:14px;font-weight:400}.search kbd{margin-left:auto;border:1px solid #dce1eb;font:12px "Segoe UI";padding:0 6px;background:white;border-radius:4px}.stamp{font-size:13px;color:#68748a;display:flex;gap:7px;align-items:center}.sep{border-left:1px solid #e3e7ef;height:19px}.hamb{display:none}main{max-width:1640px;padding:26px 32px 40px;margin:auto;display:grid;gap:20px;grid-template-columns:100%}.heading{min-height:46px}.heading .sub{margin-top:6px}.actions{gap:10px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 4px #27305e03;min-width:0}.pad{padding:22px}.tiles,.two,.three,.charts{display:grid;gap:18px;grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{padding:19px 20px 17px;overflow:hidden}.tile .sym{border-radius:10px;width:35px;height:35px}.tile .value{font-size:clamp(25px,2.05vw,36px);line-height:1.3;letter-spacing:-.9px;font-weight:660;margin:14px 0 7px;color:#182138}.tile .sub{font-weight:550;color:#566078}.spark{width:40%;max-width:125px;margin:9px -3px 0 -10px;align-self:end}.tile small{display:block;margin-top:4px}.charts{grid-template-columns:minmax(0,1.86fr) minmax(320px,1fr)}.boxHead{padding:19px 21px 12px;min-height:60px}.boxHead button{min-height:30px}.block{display:grid;gap:12px;min-width:0;align-content:start}.legend{padding:1px 20px 3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.legend button,.key{display:flex;align-items:center;gap:7px;border:none;font-weight:400;font-size:13px;min-height:25px;padding:3px 6px;color:#556176}.dot{width:9px;height:9px;flex:none;background:var(--c);border-radius:50%;display:inline-block}.legend button.off{color:#8892a9;text-decoration:line-through}.legend button.off .dot{opacity:.28}.plot{position:relative;margin:5px 16px 0 12px}.plot svg{width:100%;height:226px;overflow:visible;display:block}.plot text{font:12px Arial;fill:#8792a6}.hit{cursor:pointer;outline:none}.hit:hover,.hit:focus{fill:#6960eb10}.tip{position:absolute;pointer-events:none;top:5%;z-index:3;background:#222c48;color:white;font-size:13px;padding:12px 14px;border-radius:10px;box-shadow:0 5px 15px #12163020;max-width:91%}.tip .spread{margin-top:4px;gap:18px}.footnote{color:#8490a3;font-size:12px;padding:6px 20px 15px}.ringwrap{display:flex;align-items:center;justify-content:center;gap:20px;padding:15px 21px 23px;min-height:268px}.ring{position:relative;flex:1;max-width:200px;min-width:134px;aspect-ratio:1}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ring circle{cursor:pointer;transition:.2s}.ring circle:hover{stroke-width:17}.inner{position:absolute;inset:24%;display:grid;align-content:center;text-align:center;pointer-events:none}.inner b{font-size:29px;font-weight:660;line-height:1.25}.ringkeys{flex:1.1;display:grid;min-width:140px;gap:7px}.ringkeys button{color:#586479;min-height:28px;padding:3px;border:0;gap:8px;font-weight:400}.ringkeys strong{font:600 14px Arial;margin-left:auto;color:#323b51}.ringkeys small{font:13px Arial;min-width:45px;text-align:right}.callout{padding:14px 17px;border-radius:10px;font-size:14px;line-height:1.75;background:#f4f4ff;color:#534e9b}.scroll{overflow:auto;scrollbar-width:thin;border-radius:0 0 14px 14px}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;white-space:nowrap}th{background:#f8f9fc;font-size:13px;color:var(--dim);font-weight:500}td,th{border-bottom:1px solid #edf0f6;padding:14px 15px}td:first-child,th:first-child{padding-left:22px}td:last-child,th:last-child{padding-right:22px}tbody tr:last-child td{border:0}tbody tr[data-open]{cursor:pointer}tbody tr[data-open]:hover{background:#fafaff}.right{text-align:right}.rank{display:grid;place-items:center;border-radius:6px;width:24px;height:24px;font-size:13px;font-weight:600;background:#f2f4f9;color:#778399}.r0{background:#ffebeb;color:#e64c56}.r1{background:#fff1e4;color:#e57b25}.r2{background:#fff6d9;color:#bb8617}.titlecut{display:block;text-align:left;color:var(--ink);font-weight:550;padding:0;background:transparent;border:none;min-height:24px;max-width:clamp(195px,24vw,520px);text-overflow:ellipsis;overflow:hidden}.tabs{display:flex;gap:5px;background:#f2f4f8;padding:3px;border-radius:8px}.tabs button{border:0;background:transparent;min-height:30px;padding:4px 11px;color:#68748a;font-size:14px}.tabs button.active{color:var(--vio);background:#fff;box-shadow:0 1px 4px #2d335b15;border-radius:6px}.tabs button:hover{color:var(--vio)}input,select,textarea{padding:9px 12px;border-radius:8px;background:white;border:1px solid #dfe4ec;font-size:14px;outline:none;min-width:0}input:focus,textarea:focus{border-color:var(--vio);box-shadow:0 0 0 3px #645ffc10}select{appearance:none;padding:7px 32px 7px 12px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23616a80' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 9px center/15px}textarea{width:100%;resize:vertical;line-height:1.7}label{display:grid;gap:6px;color:#515b75;font-size:14px;min-width:0}.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.filters input{max-width:240px;flex:1;min-width:150px}.muted{color:var(--dim)}.bars{display:grid;gap:14px}.bar{border:0;display:flex;gap:12px;align-items:center;font-weight:400;color:#4d5971;padding:3px 0;min-height:25px}.bar>span:first-child{min-width:85px;text-align:left}.track{display:block;flex:1;height:10px;border-radius:4px;background:#f1f3fa;overflow:hidden}.track>i{display:block;border-radius:4px;height:100%}.bar b{min-width:48px;text-align:right}.huge{font-size:26px;line-height:1.3;letter-spacing:-.4px;font-weight:660}.sm{font-size:14px;line-height:1.7}.accent{color:var(--vio)}.hr{border-top:1px solid var(--line);margin:5px 0}.blank{text-align:center;padding:33px 15px;color:var(--dim);font-size:14px}.blank button{margin:12px auto}.wide{width:100%}.money input{width:100%;max-width:160px;text-align:right}.money{display:grid;grid-template-columns:minmax(120px,1fr) 1fr;align-items:center}.notice{border-radius:9px;background:#fff3ed;color:#a04a31;padding:12px 14px;font-size:14px}.sum{background:#302c70;color:white}.sum small,.sum .sub{color:#e0ddff}.sum .hr{border-color:#ffffff33}dialog{border:1px solid #e6e7ef;border-radius:16px;box-shadow:0 24px 80px #171d4c24;width:min(625px,94vw);padding:0;max-height:87dvh;color:var(--ink)}dialog::backdrop{background:#11183155;backdrop-filter:blur(3px)}body:has(dialog[open]){overflow:hidden}dialog .boxHead{border-bottom:1px solid var(--line);position:sticky;top:0;background:white;z-index:2;padding:13px 20px}dialog .pad{padding:20px 23px;overflow-wrap:anywhere}#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#17213b;color:white;font-size:14px;z-index:60;max-width:92%;border-radius:9px;box-shadow:0 3px 24px #1118271a}#toast:not(:empty){padding:11px 20px}.listitem{width:100%;white-space:normal;justify-content:flex-start;align-items:flex-start;text-align:left;display:grid;gap:3px;font-size:15px;padding:13px;border-radius:9px;overflow-wrap:anywhere}.gridfit{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:16px}.gridfit>*{min-width:0}.ellipsis{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.lil{font-size:12px}.art{border:1px solid var(--line);border-radius:12px;padding:17px;display:grid;gap:12px}.art p{white-space:pre-line}.mini{padding:5px 10px;min-height:30px}.col{display:flex;flex-direction:column;gap:15px;min-width:0}.spread>.end{margin-left:auto}.screen{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(min-width:1490px){.charts{grid-template-columns:1.7fr 1fr}.ringwrap{gap:31px}.plot svg{height:253px}.ring{max-width:211px}.ringwrap{min-height:310px}}
+@media(max-width:1310px){body{--rail:192px}aside{padding:0 12px}.brand{font-size:19px;gap:7px}main,header{padding-left:22px;padding-right:22px}.tiles,.charts,.two,.three{gap:14px}.ringwrap{gap:12px;padding:10px 15px 16px}.ringkeys{min-width:119px}.ringkeys button{font-size:13px;gap:6px}.ringkeys small{min-width:37px;font-size:12px}.charts{grid-template-columns:minmax(0,1.62fr) minmax(305px,1fr)}.tile{padding:16px}.tile .value{font-size:25px}.legend{gap:3px}.boxHead{padding:16px}.actions{gap:7px}.tile .sym{width:31px;height:31px}.spark{width:35%}td,th{padding:12px 10px}.boxHead{min-height:52px}.titlecut{max-width:20vw}}
+@media(max-width:1120px){.charts{grid-template-columns:minmax(0,1.55fr) minmax(248px,1fr)}.ringwrap{flex-direction:column;gap:10px}.ring{width:139px;flex:auto}.ringkeys{grid-template-columns:1fr 1fr;width:100%;gap:3px 10px}.ringkeys small{display:none}.tiles{gap:10px}.tile .value{font-size:22px}.spark{width:31%}header{gap:10px}.search{min-width:178px}.boxHead h2{font-size:16px}.stamp{font-size:12px}.heading h1{font-size:24px}.heading{align-items:flex-start}.legend button{padding:3px}.actions{flex-wrap:wrap;justify-content:flex-end}.tiles .tile small{font-size:12px}}
+@media(max-width:980px){body{--rail:0px}aside{transform:translateX(-110%);width:218px;transition:.2s}.open aside{transform:none}.open #veil{position:fixed;inset:0;background:#13193444;z-index:28}.hamb{display:inline-flex}.heading{flex-wrap:wrap}.heading .actions{justify-content:flex-start}.stamp{display:none}main{gap:15px}.three{grid-template-columns:repeat(2,minmax(0,1fr))}.titlecut{max-width:310px}.tile{padding:15px}}
+@media(max-width:740px){main{padding:18px 14px 35px;gap:14px}header{height:56px;padding:0 12px;gap:8px}.crumb{gap:5px}.search{min-width:0;background:none;border:0;padding:5px}.search span,.search kbd,.sep{display:none}.tiles,.three{grid-template-columns:repeat(2,minmax(0,1fr))}.charts,.two{grid-template-columns:100%}.pad{padding:16px}.tile .sub{font-size:13px}.tile .value{font-size:23px;margin:9px 0 4px}.tile small{margin:0}.tile .sym{height:28px;width:28px}.tile .row{gap:7px}.ringwrap{flex-direction:row;min-height:auto;padding:10px 25px 24px;gap:24px}.ringkeys{grid-template-columns:1fr}.ringkeys small{display:block}.plot svg{height:194px}.legend{padding:0 14px}.ring{width:auto;flex:1;min-width:125px}.ringkeys{flex:1.25}.boxHead{flex-wrap:wrap;gap:8px}.actions{gap:6px}.actions select,.actions button{font-size:13px;min-height:36px}.actions button{padding:6px 10px}.actions select{padding-left:8px;padding-right:26px}.heading .actions{width:100%}.heading .sub{font-size:13px}.heading h1{font-size:23px}.filters>*{flex-grow:1}.heading{gap:12px}.tabs button{font-size:13px;padding:4px 9px}.tile{padding:13px}td:first-child,th:first-child{padding-left:15px}.titlecut{max-width:220px}.three:not(.tiles){grid-template-columns:1fr}.heading .actions .primary{margin-left:auto}.heading .actions .primary:only-child{margin-left:0}.spark{width:34%}.boxHead .sub{font-size:13px}.gridfit{grid-template-columns:1fr}.profile{padding:12px 8px}.sectionName{margin-top:14px}}
+@media(max-width:420px){.ringwrap{gap:14px;padding:9px 14px 16px}.tile .value{font-size:21px}.tile .sym svg{width:16px}.ringkeys{gap:4px}.ringkeys button{min-height:27px}.row.gap{gap:5px}.tile{padding:11px}.spark{width:30%}.search{margin-left:auto}.tiles small{font-size:12px}.actions{width:100%}.crumb{font-size:13px}.tiny{font-size:12px}.heading .actions .primary{margin-left:0}}
+
+
+aside{scrollbar-width:none}aside::-webkit-scrollbar{display:none}.ringkeys{max-width:225px}.legend button.off{text-decoration:none;color:#727f94}.legend button.off .dot{border:1px solid currentColor;background:white;opacity:.8}.nav{flex-shrink:0}.tile .value{min-width:0}.tile .spread{gap:3px}.ringkeys button{min-width:0}#view>.card.scroll{border-radius:14px}@media(max-width:440px){.spark{width:27%;margin-left:-4px}.actions select{max-width:44vw}.heading .actions{gap:5px}.tile .value{font-size:20px}.card.pad{padding:14px}.tile .sub{font-size:13px}.money input{width:100%}}
+#side{overflow-y:auto}.rh{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:20px}.rhFind{display:flex;gap:14px;align-items:center;padding:16px;flex-wrap:wrap}.rhFind form{display:flex;align-items:center;gap:10px;flex:1 1 340px;min-width:0;border:1px solid #cac8ea;border-radius:10px;padding:5px 5px 5px 14px;color:#675de3}.rhFind form:focus-within{box-shadow:0 0 0 3px #efeaff}.rhFind form input{border:none;outline:0;min-width:0;flex:1;width:100%;padding:0;box-shadow:none;font-size:16px;color:#21223d}.rhFind span{font-size:14px;color:#596983}.rhSource{display:inline-block;color:#5b48c4;background:#eceaff;padding:3px 9px;font-size:13px;border-radius:5px;font-weight:500;margin-left:4px}.rh h2{overflow-wrap:anywhere}.rhStats,.rhPanels,.rhMarks{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}.rhStat{padding:17px 20px}.rhStat>div{display:flex;align-items:center;gap:9px;font-size:14px;color:#495975}.rhStat b{display:block;font-size:28px;letter-spacing:-.6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.rhPanels{grid-template-columns:1.32fr 1fr}.rhGraph{display:block;width:100%;margin:15px 0 7px}.rhMarks{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}.rhMarks small{display:block;font-size:12px}.rhRank{margin-top:14px;font-size:14px}.rhRank>div:first-child{display:flex;justify-content:space-between;gap:10px}.rhRank span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rhRank>div+div{height:6px;margin-top:5px;border-radius:4px;background:#f2f3f9}.rhRank i{height:100%;display:block;border-radius:6px}.rhOnce{margin-top:18px;padding:20px;background:linear-gradient(120deg,#f6f6ff,#f1f6ff);border-radius:10px;min-height:180px}.rhOnce>div{display:flex;gap:8px;color:#594ed8}.rhOnce p{font-size:15px;margin:10px 0 15px;color:#536182}.rhScroll{overflow:auto;max-height:530px}.rhScroll th{position:sticky;top:0}.rhScroll td:first-child{max-width:420px;white-space:normal;overflow-wrap:anywhere;min-width:195px}.rhUp{color:#0c897a}.rhDown{color:#c04553}.rh small{color:#5e6980}.rh select{max-width:200px}.rh>.spread>.row{min-width:0;max-width:100%}
+@media(max-width:1060px){.rhPanels{grid-template-columns:1fr 1fr}.rhStats{grid-template-columns:repeat(2,minmax(0,1fr))}.rhStat{padding:13px 15px}.rhStat b{font-size:23px}}
+@media(max-width:820px){.rhPanels{grid-template-columns:minmax(0,1fr)}.rh,.rhPanels,.rhStats{gap:12px}.rh .pad{padding:15px}.rhFind{padding:11px;gap:8px}.rhFind form{gap:5px;padding-left:7px}.rhFind form input{font-size:14px}.rhFind form button{padding:6px 9px}.rhFind .row{gap:6px}.rhFind .row span{display:none}.rh .row.wrap.gap select{padding-left:7px;padding-right:24px;font-size:13px;background-position:right 5px center}.rhMarks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.rhMarks div{display:flex;gap:7px;align-items:center}.rhStat b{font-size:21px}.rhStat>div{font-size:13px}.rhStat{padding:12px}.rh select{max-width:150px}.rhStat small{font-size:12px}}
+#modal:has(.capMain){width:min(1080px,96vw);max-width:96vw;max-height:92vh}.capGrid{display:grid;grid-template-columns:1fr 1.25fr;gap:24px}.capGrid section{min-width:0}.capGrid section>*+*{margin-top:12px}.capGrid label{display:grid;gap:4px;color:#55607a;font-size:14px;min-width:0}.capGrid input:not([hidden]),#capText{width:100%;max-width:none;min-width:0;padding:9px;border:1px solid #d9deea;border-radius:7px;color:#1d2741;font-size:15px}#capText{resize:vertical}#capFiles{display:none}.capPair{display:grid;grid-template-columns:1fr 1fr;gap:10px}#capRows{display:grid;gap:10px;max-height:38vh;overflow:auto}.capRow{padding:12px;border-radius:10px;background:#f5f6fd;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.capRow>*:nth-child(-n+2){grid-column:1/-1}#capImgs{display:flex;overflow:auto;gap:8px}#capImgs img{width:64px;height:76px;object-fit:cover;border-radius:6px;border:1px solid #ddd}#capMsg{font-size:14px;color:#8e4817}@media(max-width:740px){.capGrid{grid-template-columns:1fr}.capRow{grid-template-columns:1fr 1fr}} .capRow>label:first-of-type{grid-column:1/-1}</style></head>
+<body><div id="veil" onclick="menu(false)"></div><aside id="side"></aside><div id="shell"><header id="top"></header><main id="view"></main></div><dialog id="modal"></dialog><div role="status" id="toast"></div>
+<script src="ort.wasm.min.js"></script><script src="reader.js"></script><script>'use strict';const db={"people":[["fufuhulu","1.2万","66c0229b000000001d0310ef","唇妆试色","10 篇都拍唇妆。9 张封面用两列三行展示唇部，均无大字。A09 是单张，画面延伸到锁骨。","保持取景相近，按黄皮、干唇、通勤或节日换选色理由。A02 讲肤色，A04 讲圣诞。","适合做多色号对照。作者自述会用粉扑余粉遮唇色，给深唇用户参考时应补充原唇对照。"],["原子美力学","1.8万","5dc68a440000000001006225","韩系妆效与工具","8 张封面有人像，常把产品和成妆拼在一起。B05、B09 改成产品平铺，配粗体英文。","用色调串联多个品类。B01 把腮红和刷具放在一起，B08 从灰粉烟熏妆切入眼影用法。","适合眼影与刷具搭配教学。比较平铺与露脸时，要同时考虑清单和教程的题材差别。"],["夏夏金条","5705","5dbd73df00000000010013ce","平价彩妆","10 张都是真人持物近景，5 张封面标价，4 篇标题用价格开头。部分封面加眼部或唇部小圆窗。","用价格吸引注意，再用局部妆效回答上脸效果。C07 标价，C10 标题里的 12g 是净含量。","适合低预算选购。整理价格时要分清克重、标价和实际到手价，不能用标题数字直接比价。"],["噜噜LuLu","4369","6762e26500000000180178be","新手底妆实测","9 张真人与产品同框，D02 改用左右脸部对比。遮瑕、隔离、粉底和粉饼共 5 篇。","从「怎么选」讲到「怎么用」。D05 讲遮瑕选择，D07 拉长到七天测试，D04 收集读者投稿。","适合解释选色、遮盖与手法。复用时标明肤质、光线及产品来源。D04 提到赞助，作者称没有收钱。"],["阿里北杯","248.5万","59fed23d4eacab1bc9cf5cfe","仿妆挑战与日常","E01、E02 用反差造型开场。E06、E07 都放参考小图，一张展示成妆，另一张保留妆前表情。","同一仿妆主题分两种入口。E07 用反问制造好奇，E06 标出跟练时长。另有穿搭、旅行与朋友日常。","适合比较娱乐内容与教学内容。E09 是朋友情景，评估美妆选题时应单独分组。"],["张姨","45.8万","5945df3f50c4b472366fac88","跨品类测评栏目","8 篇标题以《专业厕评》开头，封面同时出现黑色大字「留」。F08 是外景人像，F10 为衣物拼图。","保留栏目名、手持实物和大字结论，把被测品换成衣服、彩妆或手机壳。对照 F01、F02 和 F03。","适合研究栏目识别度。仅 F02 主讲彩妆，F05 混合多个品类，不宜直接当作美妆垂类基准。"]],"notes":[{"id":"A01","who":"fufuhulu","date":"5天前","title":"无滤镜！橘朵缎光唇粉霜全试色！顺滑不拔干～","likes":312,"saves":118,"replies":20,"type":"图文","cat":"唇妆","hook":"全色试色","shot":"六格唇部","style":"无字·柔粉","brand":"橘朵","ad":"未核实","raw":"312","url":"https://www.xiaohongshu.com/explore/6b2b2c6b000000001100d438"},{"id":"A02","who":"fufuhulu","date":"7天前","title":"黄皮原相机真实试色！3CE新品小抱枕","likes":572,"saves":229,"replies":29,"type":"图文","cat":"唇妆","hook":"肤色适配","shot":"六格唇部","style":"无字·裸粉","brand":"3CE","ad":"未核实","raw":"572","url":"https://www.xiaohongshu.com/explore/6b2771a00000000009016c6f"},{"id":"A03","who":"fufuhulu","date":"编12-20","title":"秋冬干唇爱用哑光口红合集～","likes":212,"saves":100,"replies":16,"type":"图文","cat":"唇妆","hook":"季节唇况","shot":"六格唇部","style":"无字·棕红","brand":"—","ad":"未核实","raw":"212","url":"https://www.xiaohongshu.com/explore/6b24d131000000000d0314c6"},{"id":"A04","who":"fufuhulu","date":"编12-19","title":"圣诞口红选好了吗～","likes":937,"saves":398,"replies":28,"type":"图文","cat":"唇妆","hook":"节日选色","shot":"六格唇部","style":"无字·红调","brand":"—","ad":"未核实","raw":"937","url":"https://www.xiaohongshu.com/explore/6b26072c000000001201dc01"},{"id":"A05","who":"fufuhulu","date":"12-18","title":"越看越喜欢的清透水光唇🫧","likes":162,"saves":63,"replies":21,"type":"图文","cat":"唇妆","hook":"妆效展示","shot":"六格唇部","style":"无字·水粉","brand":"—","ad":"未核实","raw":"162","url":"https://www.xiaohongshu.com/explore/6b2493e8000000000f031634"},{"id":"A06","who":"fufuhulu","date":"12-15","title":"轻雾口红！淡淡的朦胧感好喜欢…！","likes":281,"saves":86,"replies":20,"type":"图文","cat":"唇妆","hook":"妆效展示","shot":"六格唇部","style":"无字·雾粉","brand":"—","ad":"未核实","raw":"281","url":"https://www.xiaohongshu.com/explore/6b210d2b0000000015025120"},{"id":"A07","who":"fufuhulu","date":"编12-06","title":"年度爱用口红合集～","likes":958,"saves":390,"replies":31,"type":"图文","cat":"唇妆","hook":"年度盘点","shot":"六格唇部","style":"无字·莓红","brand":"—","ad":"未核实","raw":"958","url":"https://www.xiaohongshu.com/explore/6b14e2cf0000000006027fd4"},{"id":"A08","who":"fufuhulu","date":"12-04","title":"冬日通勤口红看这篇！","likes":358,"saves":104,"replies":14,"type":"图文","cat":"唇妆","hook":"通勤选色","shot":"六格唇部","style":"无字·裸粉","brand":"卡姿兰","ad":"未核实","raw":"358","url":"https://www.xiaohongshu.com/explore/6b10e961000000000901fc5b"},{"id":"A09","who":"fufuhulu","date":"编12-02","title":"天！好显白的水光石榴红","likes":215,"saves":86,"replies":26,"type":"图文","cat":"唇妆","hook":"单色展示","shot":"下半脸单图","style":"无字·石榴红","brand":"—","ad":"未核实","raw":"215","url":"https://www.xiaohongshu.com/explore/6b0e3d070000000023038b07"},{"id":"A10","who":"fufuhulu","date":"11-30","title":"11月常用口红合集～","likes":475,"saves":262,"replies":21,"type":"图文","cat":"唇妆","hook":"月度盘点","shot":"六格唇部","style":"无字·豆沙","brand":"—","ad":"未核实","raw":"475","url":"https://www.xiaohongshu.com/explore/6b0d2f2d000000002a01eee3"},{"id":"B01","who":"原子美力学","date":"昨天17:20","title":"ins韩女感腮红打法｜超适配爱心腮红的刷子！","likes":697,"saves":234,"replies":74,"type":"视频","cat":"腮红","hook":"手法教学","shot":"正脸持物","style":"粉色·粗白字","brand":"—","ad":"未核实","raw":"697","url":"https://www.xiaohongshu.com/explore/6b32132a000000002a011d3d"},{"id":"B02","who":"原子美力学","date":"2天前","title":"冬日软萌感灰粉色妆容｜7min详细跟妆","likes":349,"saves":86,"replies":41,"type":"视频","cat":"全妆","hook":"跟妆教学","shot":"正脸妆效","style":"灰粉·小白字","brand":"—","ad":"未核实","raw":"349","url":"https://www.xiaohongshu.com/explore/6b2e75a3000000001003e81a"},{"id":"B03","who":"原子美力学","date":"6天前","title":"韩妆新品唇蜜全试色｜低饱和藕粉紫色系","likes":207,"saves":38,"replies":23,"type":"视频","cat":"唇妆","hook":"全色试色","shot":"人物与产品四格","style":"粉紫·英文花体","brand":"—","ad":"未核实","raw":"207","url":"https://www.xiaohongshu.com/explore/6b29fa3d0000000025039a0b"},{"id":"B04","who":"原子美力学","date":"编3天前","title":"GC小玉系列新品分享2组腮唇选色搭配～","likes":717,"saves":95,"replies":42,"type":"视频","cat":"腮唇","hook":"组合搭配","shot":"正脸持物","style":"粉蓝·粗白字","brand":"GC","ad":"未核实","raw":"717","url":"https://www.xiaohongshu.com/explore/6b2734d2000000001401b027"},{"id":"B05","who":"原子美力学","date":"12-16","title":"大型新购彩妆试用报告｜10min电子榨菜来也！","likes":333,"saves":64,"replies":36,"type":"视频","cat":"综合彩妆","hook":"新品试用","shot":"产品平铺","style":"粉棕·英文粗字","brand":"—","ad":"未核实","raw":"333","url":"https://www.xiaohongshu.com/explore/6b2237a8000000002903dc84"},{"id":"B06","who":"原子美力学","date":"12-14","title":"近期私藏爱用美物｜提升妆容原生精致感","likes":534,"saves":127,"replies":46,"type":"视频","cat":"综合彩妆","hook":"爱用分享","shot":"人物与产品四格","style":"冷粉·英文花体","brand":"—","ad":"未核实","raw":"534","url":"https://www.xiaohongshu.com/explore/6b1fabb70000000029012796"},{"id":"B07","who":"原子美力学","date":"编12-09","title":"韩妆新品试用🥺这期产品用得很烧心…！","likes":316,"saves":47,"replies":43,"type":"视频","cat":"综合彩妆","hook":"新品试用","shot":"双图人像","style":"粉灰·英文花体","brand":"—","ad":"未核实","raw":"316","url":"https://www.xiaohongshu.com/explore/6b1919cb000000000402764b"},{"id":"B08","who":"原子美力学","date":"12-06","title":"冷都灰粉烟熏妆｜附新品眼影使用指南","likes":1332,"saves":418,"replies":54,"type":"视频","cat":"眼妆","hook":"新品教学","shot":"人物与产品三格","style":"灰粉·英文花体","brand":"—","ad":"未核实","raw":"1332","url":"https://www.xiaohongshu.com/explore/6b15367d000000000402785e"},{"id":"B09","who":"原子美力学","date":"12-03","title":"13min短途出行化妆包分享","likes":1990,"saves":529,"replies":65,"type":"视频","cat":"综合彩妆","hook":"出行清单","shot":"产品平铺","style":"粉棕·英文粗字","brand":"—","ad":"未核实","raw":"1990","url":"https://www.xiaohongshu.com/explore/6b111975000000002a00c33b"},{"id":"B10","who":"原子美力学","date":"11-29","title":"韩系中性玫瑰审美｜美萌日常妆&新购试用！","likes":518,"saves":100,"replies":58,"type":"视频","cat":"全妆","hook":"新品试用","shot":"人物与产品三格","style":"粉绿·英文花体","brand":"—","ad":"未核实","raw":"518","url":"https://www.xiaohongshu.com/explore/6b0aeff0000000002a03a9e3"},{"id":"C01","who":"夏夏金条","date":"1天前","title":"3💰娇憨嫩桃色古早感玻璃唇🫧","likes":159,"saves":64,"replies":33,"type":"视频","cat":"唇妆","hook":"价格切入","shot":"正脸持物","style":"桃粉·标价粗字","brand":"—","ad":"未核实","raw":"159","url":"https://www.xiaohongshu.com/explore/6b3105f00000000028023af4"},{"id":"C02","who":"夏夏金条","date":"编3天前","title":"10💰大容量懒人八色缎光眼影盘","likes":208,"saves":46,"replies":36,"type":"视频","cat":"眼妆","hook":"价格切入","shot":"正脸持物","style":"粉黑·标价粗字","brand":"—","ad":"未核实","raw":"208","url":"https://www.xiaohongshu.com/explore/6b2e6f2c00000000280233ef"},{"id":"C03","who":"夏夏金条","date":"6天前","title":"秋冬美女感伪体香！高级温柔氛围感","likes":38,"saves":15,"replies":31,"type":"视频","cat":"身体护理","hook":"气味场景","shot":"正脸持物","style":"粉白·描边粗字","brand":"—","ad":"未核实","raw":"38","url":"https://www.xiaohongshu.com/explore/6b29ea09000000000d006a4e"},{"id":"C04","who":"夏夏金条","date":"编12-20","title":"10💰粉紫梦核感缎光综合眼影盘","likes":239,"saves":69,"replies":28,"type":"视频","cat":"眼妆","hook":"价格切入","shot":"正脸持物","style":"粉紫·价格数字","brand":"—","ad":"未核实","raw":"239","url":"https://www.xiaohongshu.com/explore/6b27cbce000000002a00c2cf"},{"id":"C05","who":"夏夏金条","date":"12-17","title":"超绝晶透玻璃唇！淡颜新年本命色🍎","likes":86,"saves":26,"replies":35,"type":"视频","cat":"唇妆","hook":"节日选色","shot":"正脸持物","style":"暖粉·唇部圆窗","brand":"—","ad":"未核实","raw":"86","url":"https://www.xiaohongshu.com/explore/6b234b0e000000002a00eb96"},{"id":"C06","who":"夏夏金条","date":"12-15","title":"UKISSxPINGU联名必吃！","likes":89,"saves":25,"replies":41,"type":"视频","cat":"综合彩妆","hook":"联名开箱","shot":"正脸持物","style":"棕黑·产品近景","brand":"UKISS","ad":"未核实","raw":"89","url":"https://www.xiaohongshu.com/explore/6b20d044000000000202df65"},{"id":"C07","who":"夏夏金条","date":"编12-13","title":"3💰卧蚕神器！珍珠冷粉调单色眼影一画就膨","likes":367,"saves":179,"replies":39,"type":"视频","cat":"眼妆","hook":"价格切入","shot":"正脸持物","style":"冷粉·标价粗字","brand":"—","ad":"未核实","raw":"367","url":"https://www.xiaohongshu.com/explore/6b1e9094000000001401a64d"},{"id":"C08","who":"夏夏金条","date":"12-11","title":"韩女秋冬爱用豆乳色系唇釉试色！","likes":442,"saves":129,"replies":41,"type":"视频","cat":"唇妆","hook":"色系试色","shot":"正脸持物","style":"粉白·唇部圆窗","brand":"—","ad":"未核实","raw":"442","url":"https://www.xiaohongshu.com/explore/6b1b8dc4000000002a011d2e"},{"id":"C09","who":"夏夏金条","date":"12-09","title":"闪门新神一抹成妆！好美妙的单色眼影","likes":128,"saves":42,"replies":43,"type":"视频","cat":"眼妆","hook":"选色指南","shot":"正脸持物","style":"蓝紫·眼部圆窗","brand":"—","ad":"未核实","raw":"128","url":"https://www.xiaohongshu.com/explore/6b192241000000002a006fc8"},{"id":"C10","who":"夏夏金条","date":"12-06","title":"12g不含滑石粉的大容量古早缎光眼影盘","likes":1005,"saves":381,"replies":50,"type":"视频","cat":"眼妆","hook":"容量卖点","shot":"正脸持物","style":"裸棕·标价粗字","brand":"—","ad":"未核实","raw":"1005","url":"https://www.xiaohongshu.com/explore/6b154f58000000001003d0bc"},{"id":"D01","who":"噜噜LuLu","date":"昨天18:30","title":"名创优品热门化妆品实测！💰100➕化全妆？","likes":115,"saves":59,"replies":52,"type":"视频","cat":"全妆","hook":"预算挑战","shot":"正脸多件产品","style":"粉白·描边白字","brand":"名创优品","ad":"未核实","raw":"115","url":"https://www.xiaohongshu.com/explore/6b32025b000000000b007cab"},{"id":"D02","who":"噜噜LuLu","date":"5天前","title":"雀斑多遮不住？看完就会的保姆级遮瑕教程","likes":263,"saves":227,"replies":59,"type":"视频","cat":"遮瑕","hook":"瑕疵遮盖","shot":"左右妆前后","style":"肤色·粗白字","brand":"—","ad":"未核实","raw":"263","url":"https://www.xiaohongshu.com/explore/6b2cb980000000000c00f3b0"},{"id":"D03","who":"噜噜LuLu","date":"7天前","title":"新手防晒霜超详细选购攻略！选对！用对！","likes":85,"saves":73,"replies":40,"type":"视频","cat":"防晒","hook":"新手选购","shot":"侧脸持三支","style":"红白·描边白字","brand":"YBK","ad":"未核实","raw":"85","url":"https://www.xiaohongshu.com/explore/6b2a34dd000000000e00145d"},{"id":"D04","who":"噜噜LuLu","date":"12-10","title":"你们投稿的化妆品上脸实测！数量少够化全妆","likes":344,"saves":185,"replies":88,"type":"视频","cat":"全妆","hook":"粉丝投稿","shot":"正脸提篮展示","style":"粉白·弧形字","brand":"—","ad":"作者称有品牌赞助、未收钱","raw":"344","url":"https://www.xiaohongshu.com/explore/6b192f39000000000401ad15"},{"id":"D05","who":"噜噜LuLu","date":"12-04","title":"0基础新手如何选遮瑕？如何用对遮瑕？","likes":368,"saves":314,"replies":66,"type":"视频","cat":"遮瑕","hook":"新手选用","shot":"正脸指向遮瑕盘","style":"米色·箭头白字","brand":"KATO","ad":"未核实","raw":"368","url":"https://www.xiaohongshu.com/explore/6b128577000000002903c1c6"},{"id":"D06","who":"噜噜LuLu","date":"11-30","title":"全民进入底妆开挂时期！“伪素颜歹物”来啦","likes":163,"saves":126,"replies":44,"type":"视频","cat":"隔离","hook":"妆效技巧","shot":"侧脸持单支","style":"灰粉·描边粉字","brand":"—","ad":"未核实","raw":"163","url":"https://www.xiaohongshu.com/explore/6b0d03ba000000002a00f3aa"},{"id":"D07","who":"噜噜LuLu","date":"11-23","title":"嘉利玛粉底液7天不同用法实测！区别在哪？","likes":171,"saves":106,"replies":94,"type":"视频","cat":"粉底","hook":"七天实测","shot":"正脸双瓶","style":"米白·黄白字","brand":"嘉利玛","ad":"未核实","raw":"171","url":"https://www.xiaohongshu.com/explore/6b03d342000000002a012152"},{"id":"D08","who":"噜噜LuLu","date":"11-08","title":"如何选对粉饼？用对粉饼？超详细购前指南","likes":164,"saves":94,"replies":77,"type":"视频","cat":"粉饼","hook":"购前对比","shot":"侧脸多盒叠放","style":"银灰·白字","brand":"KIKO","ad":"未核实","raw":"164","url":"https://www.xiaohongshu.com/explore/6aef4abe000000000e026dcc"},{"id":"D09","who":"噜噜LuLu","date":"编12-07","title":"别乱花钱💰双11买了绝不后悔的彩妆盘点","likes":108,"saves":64,"replies":51,"type":"视频","cat":"综合彩妆","hook":"大促盘点","shot":"正脸多件产品","style":"粉棕·白字","brand":"—","ad":"未核实","raw":"108","url":"https://www.xiaohongshu.com/explore/6ae82268000000002702c2a4"},{"id":"D10","who":"噜噜LuLu","date":"10-26","title":"久违的全套化妆品测评来啦！一次性上脸实测","likes":423,"saves":179,"replies":54,"type":"视频","cat":"全妆","hook":"全套实测","shot":"正脸多件产品","style":"粉蓝·白字","brand":"—","ad":"未核实","raw":"423","url":"https://www.xiaohongshu.com/explore/6adef16d000000001500d70c"},{"id":"E01","who":"阿里北杯","date":"2小时前","title":"四战随机颜色化妆！谁点的韩妆…","likes":2261,"saves":157,"replies":152,"type":"视频","cat":"全妆","hook":"随机挑战","shot":"特殊底色正脸","style":"黄紫·蓝白大字","brand":"—","ad":"未核实","raw":"2261","url":"https://www.xiaohongshu.com/explore/6b337403000000000b0393db"},{"id":"E02","who":"阿里北杯","date":"昨天19:05","title":"你见过奶龙化韩妆吗？","likes":5130,"saves":126,"replies":158,"type":"视频","cat":"全妆","hook":"反差挑战","shot":"人物与彩绘盘","style":"黄蓝·无大字","brand":"—","ad":"未核实","raw":"5130","url":"https://www.xiaohongshu.com/explore/6b32428d00000000290123e9"},{"id":"E03","who":"阿里北杯","date":"4天前","title":"做美妆博主的第五年，我的妆终于走上了红毯","likes":31000,"saves":473,"replies":427,"type":"视频","cat":"妆造经历","hook":"职业里程碑","shot":"红毯现场人物","style":"暖棕·两行小字","brand":"—","ad":"未核实","raw":"3.1万","url":"https://www.xiaohongshu.com/explore/6b2d119f0000000025038846"},{"id":"E04","who":"阿里北杯","date":"6天前","title":"所有人进入眼睛贴钻时代！","likes":4674,"saves":163,"replies":173,"type":"视频","cat":"眼妆","hook":"潮流妆效","shot":"抱玩偶成妆照","style":"紫白·无大字","brand":"—","ad":"未核实","raw":"4674","url":"https://www.xiaohongshu.com/explore/6b2a5c77000000000e001a0f"},{"id":"E05","who":"阿里北杯","date":"编12-20","title":"最近穿搭一览","likes":3999,"saves":161,"replies":178,"type":"视频","cat":"穿搭","hook":"近期造型","shot":"圣诞树前人像","style":"墨绿·无大字","brand":"—","ad":"未核实","raw":"3999","url":"https://www.xiaohongshu.com/explore/6b27de1a000000001502523d"},{"id":"E06","who":"阿里北杯","date":"12-18","title":"张元英细眉烟熏妆跟练！新手简化版～","likes":15000,"saves":4524,"replies":539,"type":"视频","cat":"仿妆","hook":"新手跟练","shot":"成妆与参考小图","style":"黑棕·粉白大字","brand":"—","ad":"未核实","raw":"1.5万","url":"https://www.xiaohongshu.com/explore/6b2522ce000000001300416c"},{"id":"E07","who":"阿里北杯","date":"12-16","title":"谁说刮了眉毛就能变成张元英？","likes":49000,"saves":2455,"replies":519,"type":"视频","cat":"仿妆","hook":"反问悬念","shot":"妆前与参考小图","style":"黑白·感叹号","brand":"—","ad":"未核实","raw":"4.9万","url":"https://www.xiaohongshu.com/explore/6b2276910000000015027b4b"},{"id":"E08","who":"阿里北杯","date":"编12-15","title":"香港吃疯vlog！走不走，接不接，耍不耍起","likes":7262,"saves":432,"replies":287,"type":"视频","cat":"旅行","hook":"探店日常","shot":"街景人像贴纸","style":"金色·英文大字","brand":"—","ad":"未核实","raw":"7262","url":"https://www.xiaohongshu.com/explore/6b1fd738000000001600afb1"},{"id":"E09","who":"阿里北杯","date":"12-12","title":"当你的朋友笑点很奇怪…","likes":68000,"saves":5265,"replies":650,"type":"视频","cat":"日常","hook":"朋友情景","shot":"双人互动","style":"红格·红底白字","brand":"—","ad":"未核实","raw":"6.8万","url":"https://www.xiaohongshu.com/explore/6b1d0599000000000d0078c0"},{"id":"E10","who":"阿里北杯","date":"编12-09","title":"为了出片也是众叛亲离了…","likes":8103,"saves":246,"replies":220,"type":"视频","cat":"日常","hook":"拍照花絮","shot":"人物表情特写","style":"暖白·无大字","brand":"—","ad":"未核实","raw":"8103","url":"https://www.xiaohongshu.com/explore/6b19191e000000000b03aa56"},{"id":"F01","who":"张姨","date":"昨天21:53","title":"《专业厕评》穿搭大杂烩之黑白灰单品合集！","likes":3876,"saves":937,"replies":226,"type":"视频","cat":"穿搭","hook":"配色合集","shot":"真人抱衣物","style":"彩字·大字留","brand":"—","ad":"未核实","raw":"3876","url":"https://www.xiaohongshu.com/explore/6b3269c9000000000202dfbf"},{"id":"F02","who":"张姨","date":"6天前","title":"《专业厕评》梦幻复古强势来袭！橘朵新年限定","likes":3124,"saves":459,"replies":408,"type":"视频","cat":"综合彩妆","hook":"新年限定","shot":"真人手持彩盘","style":"紫字·大字留","brand":"橘朵","ad":"未核实","raw":"3124","url":"https://www.xiaohongshu.com/explore/6b291e7400000000140189a0"},{"id":"F03","who":"张姨","date":"12-16","title":"《专业厕评》我的时尚单品之苹果味的手机壳儿","likes":3634,"saves":974,"replies":230,"type":"视频","cat":"手机配件","hook":"平价合集","shot":"真人扇形持物","style":"黄字·大字留","brand":"—","ad":"封面自标「无广」","raw":"3634","url":"https://www.xiaohongshu.com/explore/6b227dfc000000002903cf72"},{"id":"F04","who":"张姨","date":"12-14","title":"《专业厕评》一些子特好穿的秋冬保暖打底之。","likes":6982,"saves":2286,"replies":306,"type":"视频","cat":"穿搭","hook":"保暖场景","shot":"真人抱衣物","style":"彩字·大字留","brand":"—","ad":"未核实","raw":"6982","url":"https://www.xiaohongshu.com/explore/6b1fdf0c000000001401b9d7"},{"id":"F05","who":"张姨","date":"12-11","title":"《专业厕评》上镜神器之秋冬美美爽物合集","likes":2439,"saves":335,"replies":195,"type":"视频","cat":"混合好物","hook":"跨类合集","shot":"真人双手分组","style":"彩字·大字留","brand":"OLAY","ad":"未核实","raw":"2439","url":"https://www.xiaohongshu.com/explore/6b1b9755000000002a00d4b6"},{"id":"F06","who":"张姨","date":"12-09","title":"《专业厕评》你好秋冬低饱厚外套我浅吃n口！","likes":8456,"saves":2522,"replies":414,"type":"视频","cat":"穿搭","hook":"温度场景","shot":"真人抱衣物","style":"彩字·大字留","brand":"—","ad":"未核实","raw":"8456","url":"https://www.xiaohongshu.com/explore/6b195a01000000002503aa88"},{"id":"F07","who":"张姨","date":"编12-08","title":"《专业厕评》全网0.001万人催更的暖都女穿搭","likes":7756,"saves":2352,"replies":308,"type":"视频","cat":"穿搭","hook":"粉丝催更","shot":"真人与穿搭插图","style":"粉字·大字留","brand":"—","ad":"封面自标「无广」","raw":"7756","url":"https://www.xiaohongshu.com/explore/6b16cc12000000000b0391c3"},{"id":"F08","who":"张姨","date":"编12-03","title":"冷脸不萌","likes":4202,"saves":179,"replies":316,"type":"视频","cat":"穿搭","hook":"情绪穿搭","shot":"博物馆前全身","style":"黑白·场景字","brand":"—","ad":"未核实","raw":"4202","url":"https://www.xiaohongshu.com/explore/6b118829000000002501f18c"},{"id":"F09","who":"张姨","date":"11-28","title":"《专业厕评》时隔一年弱势回归的秋冬睡衣萌。","likes":4166,"saves":923,"replies":249,"type":"视频","cat":"穿搭","hook":"睡衣合集","shot":"真人抱衣物","style":"彩字·大字留","brand":"—","ad":"未核实","raw":"4166","url":"https://www.xiaohongshu.com/explore/6b0a5b00000000002a01ae57"},{"id":"F10","who":"张姨","date":"11-18","title":"张姨一年一度“断舍离”之（包包+四季衣糊","likes":8394,"saves":1338,"replies":4959,"type":"视频","cat":"闲置","hook":"年度整理","shot":"衣物多格拼图","style":"彩色·断舍离","brand":"—","ad":"未核实","raw":"8394","url":"https://www.xiaohongshu.com/explore/6afd600d000000002903d2fc"}],"comments":[{"id":"A07","pos":2,"ask":true,"tag":"型号与色号","body":"想知道第一款是什么"},{"id":"A07","pos":3,"ask":true,"tag":"使用方法","body":"想知道是否要先遮盖原唇色"},{"id":"A07","pos":4,"ask":true,"tag":"购买渠道","body":"喜欢这些颜色，想要购买链接"},{"id":"A07","pos":5,"ask":true,"tag":"使用方法","body":"同用7B却效果不同，希望看涂法"},{"id":"A07","pos":6,"ask":false,"tag":"评价与反馈","body":"觉得漂亮"},{"id":"A07","pos":7,"ask":true,"tag":"购买渠道","body":"索要购买链接"},{"id":"A07","pos":8,"ask":true,"tag":"型号与色号","body":"想知道图五的型号"},{"id":"A07","pos":9,"ask":false,"tag":"评价与反馈","body":"夸妆效好看"},{"id":"A08","pos":2,"ask":true,"tag":"型号与色号","body":"询问图二的色号"},{"id":"A08","pos":3,"ask":false,"tag":"评价与反馈","body":"觉得好看"},{"id":"A08","pos":4,"ask":false,"tag":"评价与反馈","body":"用兔子形容嘴形"},{"id":"A08","pos":5,"ask":false,"tag":"评价与反馈","body":"观察到秋冬偏爱滋润质地"},{"id":"A08","pos":6,"ask":true,"tag":"价格与替代","body":"报出组合价，找人拼单"},{"id":"A08","pos":7,"ask":true,"tag":"使用方法","body":"询问涂法"},{"id":"A08","pos":8,"ask":true,"tag":"适配与表现","body":"想知道能否成膜"},{"id":"A08","pos":9,"ask":true,"tag":"使用方法","body":"再次出现询问涂法的留言"},{"id":"A01","pos":2,"ask":true,"tag":"型号与色号","body":"喜欢各款，想知道对应颜色"},{"id":"A01","pos":3,"ask":true,"tag":"适配与表现","body":"担心拔干，也问能否素颜用"},{"id":"A01","pos":4,"ask":true,"tag":"适配与表现","body":"询问是否容易起皮或不适"},{"id":"A01","pos":5,"ask":true,"tag":"型号与色号","body":"想知道哪一支是S06"},{"id":"A01","pos":6,"ask":false,"tag":"闲聊或不明","body":"提及颜色风险，语义不清"},{"id":"A01","pos":7,"ask":false,"tag":"评价与反馈","body":"觉得两个色号接近，打算用完已有的再说"},{"id":"A01","pos":8,"ask":false,"tag":"其他商品","body":"询问画面中项链的链接"},{"id":"A01","pos":9,"ask":false,"tag":"评价与反馈","body":"认为每支都好看"},{"id":"A10","pos":2,"ask":true,"tag":"型号与色号","body":"想核对第一款红色的色号"},{"id":"A10","pos":3,"ask":true,"tag":"型号与色号","body":"等待公布色号"},{"id":"A10","pos":4,"ask":true,"tag":"型号与色号","body":"想知道图五的颜色"},{"id":"A10","pos":5,"ask":false,"tag":"闲聊或不明","body":"提及首款和07，意图不明"},{"id":"A10","pos":6,"ask":true,"tag":"购买渠道","body":"索要购买链接"},{"id":"A10","pos":7,"ask":true,"tag":"型号与色号","body":"希望尽快公布全部色号"},{"id":"A10","pos":8,"ask":false,"tag":"评价与反馈","body":"觉得好看"},{"id":"A10","pos":9,"ask":false,"tag":"评价与反馈","body":"喜欢博主唇形"},{"id":"A04","pos":2,"ask":true,"tag":"实物与色差","body":"担心实际显色弱于展示"},{"id":"A04","pos":3,"ask":true,"tag":"价格与替代","body":"询问有无更高价的替代品"},{"id":"A04","pos":4,"ask":false,"tag":"评价与反馈","body":"认为好看"},{"id":"A04","pos":5,"ask":true,"tag":"型号与色号","body":"希望知道全部色号"},{"id":"A04","pos":6,"ask":true,"tag":"价格与替代","body":"寻找598的平价替代"},{"id":"A04","pos":7,"ask":true,"tag":"型号与色号","body":"询问各款色号"},{"id":"A04","pos":8,"ask":false,"tag":"评价与反馈","body":"喜欢真实的呈现"},{"id":"A04","pos":9,"ask":false,"tag":"评价与反馈","body":"最喜欢最后一款"},{"id":"C10","pos":1,"ask":false,"tag":"评价与反馈","body":"表示已购但尚未使用"},{"id":"C10","pos":2,"ask":false,"tag":"闲聊或不明","body":"问卧蚕用的是什么，无法判断是否同盘"},{"id":"C10","pos":3,"ask":true,"tag":"购买渠道","body":"询问购买渠道"},{"id":"C10","pos":4,"ask":false,"tag":"价格与替代","body":"反馈看到的价格从6元变成9.9元"},{"id":"C10","pos":5,"ask":false,"tag":"闲聊或不明","body":"提到第一张图，未说明所求"},{"id":"C10","pos":6,"ask":false,"tag":"评价与反馈","body":"表达欣喜"},{"id":"C10","pos":7,"ask":true,"tag":"使用方法","body":"希望知道这盘颜色怎么组合"},{"id":"C10","pos":8,"ask":false,"tag":"其他商品","body":"询问搭配的口红"},{"id":"C02","pos":2,"ask":false,"tag":"评价与反馈","body":"用表情表达支持"},{"id":"C02","pos":3,"ask":false,"tag":"评价与反馈","body":"认可博主选品"},{"id":"C02","pos":4,"ask":false,"tag":"评价与反馈","body":"喜欢缎光质地"},{"id":"C02","pos":5,"ask":false,"tag":"评价与反馈","body":"觉得漂亮"},{"id":"C02","pos":6,"ask":false,"tag":"评价与反馈","body":"觉得好看"},{"id":"C02","pos":7,"ask":false,"tag":"评价与反馈","body":"称赞妆效"},{"id":"C02","pos":8,"ask":false,"tag":"评价与反馈","body":"评价使用方便"},{"id":"C02","pos":9,"ask":false,"tag":"闲聊或不明","body":"谈平台更新"},{"id":"C01","pos":1,"ask":true,"tag":"购买渠道","body":"询问在哪购买"},{"id":"C01","pos":2,"ask":false,"tag":"闲聊或不明","body":"到场打招呼"},{"id":"C01","pos":3,"ask":false,"tag":"闲聊或不明","body":"抢先留言"},{"id":"C01","pos":4,"ask":true,"tag":"购买渠道","body":"同时询问购买链接和色号"},{"id":"C01","pos":5,"ask":false,"tag":"评价与反馈","body":"觉得好看"},{"id":"C01","pos":6,"ask":false,"tag":"评价与反馈","body":"提到品牌并说自己也有"},{"id":"C01","pos":7,"ask":false,"tag":"评价与反馈","body":"喜欢颜色"},{"id":"C01","pos":8,"ask":false,"tag":"其他商品","body":"询问假睫毛"},{"id":"C07","pos":2,"ask":true,"tag":"实物与色差","body":"手里实物颜色更深，想核对色差"},{"id":"C07","pos":3,"ask":true,"tag":"型号与色号","body":"询问具体色号"},{"id":"C07","pos":4,"ask":false,"tag":"评价与反馈","body":"觉得好看"},{"id":"C07","pos":5,"ask":false,"tag":"评价与反馈","body":"认为适合韩妆"},{"id":"C07","pos":6,"ask":false,"tag":"评价与反馈","body":"认为发现了好物"},{"id":"C07","pos":7,"ask":false,"tag":"评价与反馈","body":"觉得好看"},{"id":"C07","pos":8,"ask":false,"tag":"评价与反馈","body":"觉得可用作鼻头提亮"},{"id":"C07","pos":9,"ask":false,"tag":"评价与反馈","body":"认可提亮效果"},{"id":"C04","pos":1,"ask":true,"tag":"购买渠道","body":"索要产品链接"},{"id":"C04","pos":2,"ask":false,"tag":"评价与反馈","body":"觉得好看"},{"id":"C04","pos":3,"ask":false,"tag":"评价与反馈","body":"表达对博主的喜爱"},{"id":"C04","pos":4,"ask":false,"tag":"评价与反馈","body":"观察到颜色偏紫"},{"id":"C04","pos":5,"ask":false,"tag":"评价与反馈","body":"喜欢其中的高光色"},{"id":"C04","pos":6,"ask":false,"tag":"评价与反馈","body":"觉得漂亮"},{"id":"C04","pos":7,"ask":false,"tag":"评价与反馈","body":"夸赞妆效"},{"id":"C04","pos":8,"ask":false,"tag":"闲聊或不明","body":"提及水光肌，指向不明"},{"id":"D05","pos":2,"ask":true,"tag":"使用方法","body":"询问第一步的用量"},{"id":"D05","pos":3,"ask":false,"tag":"闲聊或不明","body":"表示想要，未明确对象"},{"id":"D05","pos":4,"ask":false,"tag":"使用方法","body":"提到自己总涂得过厚"},{"id":"D05","pos":5,"ask":false,"tag":"评价与反馈","body":"表示喜欢"},{"id":"D05","pos":6,"ask":false,"tag":"闲聊或不明","body":"打卡留言"},{"id":"D05","pos":7,"ask":false,"tag":"评价与反馈","body":"提到自己用同一盘"},{"id":"D05","pos":8,"ask":false,"tag":"评价与反馈","body":"喜欢这款遮瑕"},{"id":"D05","pos":9,"ask":true,"tag":"使用方法","body":"想避免上粉底时带走遮瑕"},{"id":"D07","pos":2,"ask":false,"tag":"评价与反馈","body":"喜欢博主的测评"},{"id":"D07","pos":3,"ask":false,"tag":"评价与反馈","body":"喜欢妆效"},{"id":"D07","pos":4,"ask":false,"tag":"闲聊或不明","body":"字母片段，含义不明"},{"id":"D07","pos":5,"ask":false,"tag":"评价与反馈","body":"偏爱膏状彩妆的自然效果"},{"id":"D07","pos":6,"ask":false,"tag":"评价与反馈","body":"很喜欢展示的妆效"},{"id":"D07","pos":7,"ask":false,"tag":"适配与表现","body":"讨论秋冬干皮与混干皮卡粉的适配性"},{"id":"D07","pos":8,"ask":false,"tag":"评价与反馈","body":"评价尚可"},{"id":"D07","pos":9,"ask":false,"tag":"评价与反馈","body":"认可博主的真诚和互动"},{"id":"D08","pos":2,"ask":false,"tag":"适配与表现","body":"希望粉饼带遮瑕力"},{"id":"D08","pos":3,"ask":false,"tag":"评价与反馈","body":"认可防晒功能"},{"id":"D08","pos":4,"ask":false,"tag":"闲聊或不明","body":"询问对象不清"},{"id":"D08","pos":5,"ask":false,"tag":"评价与反馈","body":"评价粉质细腻"},{"id":"D08","pos":6,"ask":false,"tag":"闲聊或不明","body":"讨论口音"},{"id":"D08","pos":7,"ask":false,"tag":"评价与反馈","body":"表示被推荐打动，未问渠道"},{"id":"D08","pos":8,"ask":false,"tag":"闲聊或不明","body":"提到用到铁皮，缺少上下文"},{"id":"D08","pos":9,"ask":false,"tag":"闲聊或不明","body":"仅报肤质，没有具体诉求"},{"id":"D02","pos":1,"ask":false,"tag":"其他商品","body":"希望另推荐粉底"},{"id":"D02","pos":2,"ask":true,"tag":"型号与色号","body":"询问遮瑕膏品牌"},{"id":"D02","pos":3,"ask":true,"tag":"型号与色号","body":"询问使用的颜色"},{"id":"D02","pos":4,"ask":false,"tag":"评价与反馈","body":"觉得妆面贴合"},{"id":"D02","pos":5,"ask":false,"tag":"评价与反馈","body":"表示会收藏并认可讲解"},{"id":"D02","pos":6,"ask":false,"tag":"评价与反馈","body":"表示感谢"},{"id":"D02","pos":7,"ask":false,"tag":"评价与反馈","body":"表示喜欢"},{"id":"D02","pos":8,"ask":false,"tag":"评价与反馈","body":"觉得内容实用"},{"id":"D06","pos":1,"ask":false,"tag":"评价与反馈","body":"整体感受不错"},{"id":"D06","pos":2,"ask":true,"tag":"适配与表现","body":"质疑展示用量下的防晒表现"},{"id":"D06","pos":3,"ask":false,"tag":"评价与反馈","body":"表示学到方法"},{"id":"D06","pos":4,"ask":false,"tag":"评价与反馈","body":"认可遮瑕效果"},{"id":"D06","pos":5,"ask":false,"tag":"闲聊或不明","body":"偶遇打招呼"},{"id":"D06","pos":6,"ask":false,"tag":"闲聊或不明","body":"到场留言"},{"id":"D06","pos":7,"ask":false,"tag":"闲聊或不明","body":"晚间问候"},{"id":"D06","pos":8,"ask":false,"tag":"使用方法","body":"反馈学到了不同于全脸直涂的用法"}],"tags":["型号与色号","购买渠道","价格与替代","适配与表现","使用方法","实物与色差","其他商品","评价与反馈","闲聊或不明"],"studies":[["A07 A08 A01 A10 A04","年度口红合集","同拍唇部，年度合集比通勤选色多了 286 次收藏。","A07 与 A10","年度与月度清单","六格唇部、无大字。年度合集有 390 次收藏，月度合集有 262 次。","月度篇的收藏占比反而更高。两篇都便于选色，不能只看互动总量。","保持六格构图和色号一致，测试「年度精选」与「日常常用」两种标题。","A04 圣诞选色同样接近首位。A07 显示编辑时间，无法据此还原发布时间。"],["B09 B06 B10 B05 B08","短途化妆包","两篇都用产品平铺，出行清单的互动量约为新购试用的 6 倍。","B09 与 B05","同构图换使用场景","两张封面均为粉棕平铺、粗体英文。标题分别讲短途打包和新购物试用。","「出门带什么」给出明确任务。时长、上架天数和产品组合也有差别。","用同一组产品测试「两天一夜带哪些」和「近期新购」两种开头。","B09 比 B05 早 13 天发布。B08 用妆效和教程也拿到较高互动，不能把结果只归给平铺。"],["C10 C02 C01 C07 C04","大容量眼影盘","两篇同讲大容量眼影盘。C10 强调克重和配方，C02 先说价格。","C10 与 C02","参数与价格","都是真人持盘、封面标价。C10 标题写 12g 和配方，C02 写价格与八色。","可能对应「值不值」与「够不够便宜」两类问题。12g 指克重。","同一盘眼影保留相同封面，只替换标题首句。记录相同时长内的收藏与互动。","C02 是较近的编辑记录。C07 低价开头也有较高收藏占比，因此不能断定价格无效。"],["D05 D07 D08 D02 D06","新手遮瑕选用","D05 的收藏数比普通组均值多 214 次，评论数却少于普通组。","D05 与 D08","相似问法换品类","两篇都问怎么选、怎么用。遮瑕盘用手指和箭头定位，粉饼用多盒叠放。","D02 用雀斑前后对比，收藏占比也超过四成。遮瑕问题值得再测。","同一款遮瑕、同样标题，对照「手指示范」与「前后对照」两种封面。","D02 与 D05 是两篇不同的遮瑕内容。两篇收藏占比接近，但上传时间、标题和具体问题不同。"],["E09 E10 E08 E07 E06","朋友情景短片","全账号首位是朋友日常。单看同主题仿妆，互动更多的一篇收藏更少。","E07 与 E06","同一造型两种目的","E07 放妆前表情，用反问制造悬念。E06 放成妆和参考图，标出跟练时长。","E07 总互动约为 E06 的 2.59 倍，E06 却多 2,069 次收藏。","同主题分别制作短版展示和分步跟练。前者观察互动量，后者看收藏数及占比。","E07 与 E06 都高于中位数。它们用于同题比较，不充当普通组。E09、E07、E06 点赞均为平台约数。"],["F10 F09 F01 F06 F02","年度闲置整理","F10 有 4,959 条评论，约占互动三分之一。该篇并非美妆测评。","F06 与 F02","同栏目换品类","两张都是真人持物加大字「留」。F06 讲厚外套，F02 讲橘朵限定彩妆。","固定栏目可以跨品类，互动水平仍有差异。纯彩妆样本只有一篇。","保留栏目名和「留」字，在多篇同类彩妆中比较不同选题，避免用服饰成绩代替。","F10 用衣物拼图和「断舍离」大字，和 F09、F01 的栏目模板不同。评论多的原因尚未核实。"]]};
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s)),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=n=>n.toLocaleString('zh-CN',{maximumFractionDigits:1}),pc=n=>(n*100).toFixed(1)+'%',sum=(xs,k)=>xs.reduce((s,x)=>s+x[k],0),median=xs=>{let a=xs.map(x=>x.n).sort((a,b)=>a-b);return a.length?(a[Math.floor(a.length/2)]+a[Math.ceil(a.length/2)-1])/2:0},uniq=xs=>[...new Set(xs)],sortBy=(a,k)=>[...a].sort((a,b)=>b[k]-a[k])
+const colors=['#6257ec','#ff8066','#2db7a5','#f2b949','#6597f6','#b475df','#ec74ab','#7695b6','#adb6c8'],navs=['数据概览','达人对比','爆款笔记','评论洞察','投放预算','智能选题','博主追踪'],navI=['home','users','flame','chat','wallet','magic','pulse'],paths={
+home:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+users:'M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2 M8.5 3a4 4 0 1 0 0 8a4 4 0 0 0 0-8 M16 3a4 4 0 0 1 0 8 M17 14q5 1 5 7',
+flame:'M12 22a8 8 0 0 1-7-12q1 3 3 3Q7 8 13 2q0 4 5 8a8 8 0 0 1-6 12z M12 22q-5-2 0-7q5 5 0 7',
+chat:'M6 19l-3 2 1-5a9 9 0 1 1 2 3zM8 10h8m-8 4h5',
+wallet:'M20 8V6H5Q1 6 4 3h14v3M3 5v14q0 2 2 2h15V8M21 11h-5a2 2 0 0 0 0 5h5z',
+magic:'M10 3q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9z M19 2v6 m-3-3h6 M19 16v5m-2.5-2.5h5',
+heart:'M20 5q-4-4-8 1-4-5-8-1-5 5 1 11l7 6 7-6q6-6 1-11z',
+star:'m12 2 3.2 6.5 7 1-5.1 5 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5.1-5 7-1z',
+pulse:'M2 12h5l4-9 4 18 3-9h4',search:'M17 17l5 5M11 3a8 8 0 1 0 .01 16A8 8 0 1 0 11 3',
+export:'M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4',
+import:'M12 16V3m-5 5 5-5 5 5M3 15v4q0 2 2 2h14q2 0 2-2v-4',
+db:'M3 6a9 3.5 0 1 0 18 0 9 3.5 0 1 0-18 0v12a9 3.5 0 1 0 18 0V6M3 12a9 3.5 0 1 0 18 0',
+clock:'M12 3a9 9 0 1 0 .1 0M12 7v5l3 2',info:'M12 3a9 9 0 1 0 .1 0M12 11v5m0-9v.5',menu:'M3 6h18M3 12h18M3 18h18',close:'M5 5l14 14M19 5 5 19',chev:'m9 6 6 6-6 6',copy:'M8 8h13v13H8zM15 5V3H3v12h2',plus:'M12 4v16M4 12h16',book:'M12 21q-4-3-10-2V4q6-1 10 2 4-3 10-2v15q-6-1-10 2V6',filter:'M3 7h7m4 0h7M3 17h11m4 0h3M10 5h4v4h-4zm4 10h4v4h-4z',go:'M14 4h6v6m0-6L10 14m0-10H4v16h16v-6'}
+function ico(n,w=18){return `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[n]}"/></svg>`}
+const logo=`<svg width="34" height="36" viewBox="0 0 38 40" aria-hidden="true"><defs><linearGradient id="g" x2=".8" y2="1"><stop stop-color="#9e77ff"/><stop offset="1" stop-color="#4a42d9"/></linearGradient></defs><path d="M20 7C24 0 30 0 34 1q-3 8-14 6" fill="#ff866f"/><path d="M19 10C8 3-1 13 2 23q3 11 17 15 13-4 16-15 3-16-12-14l-4 1" fill="url(#g)"/><g fill="none" stroke="white" stroke-linecap="round" stroke-width="2.4"><path d="M27 21a8.7 8.7 0 1 1-9-8"/><path d="M18 22l9-9"/></g><circle cx="18.5" cy="22" r="3" fill="white"/></svg>`
+const get=(key,d)=>{try{return JSON.parse(localStorage.getItem('pr5-'+key))??d}catch{return d}},save=(key,v)=>{try{localStorage.setItem('pr5-'+key,JSON.stringify(v))}catch{toast('浏览器存储不可用，仅保存至本次会话')}}
+let imported=get('import',[]),source=imported.length&&get('source',false)?1:0,page=0,who='',group='',metric='n',kind='',query='',selected=[],people=[],notes=[],comments=[],trend='n',topN=5,tag='',cmWho='',onlyAsk=false,limit=30,compare=[],expanded=false,focusNote='',sortKey='ratio',hot=false
+const subjects=['唇妆','眼部彩妆','底妆','综合妆容','穿搭','其他'],fields={n:'互动量',likes:'点赞数',saves:'收藏数',replies:'评论数',ratio:'账号内倍数',share:'收藏占比'},note=id=>notes.find(x=>x.id===id),idFor=who=>people.indexOf(who),of=who=>notes.filter(x=>x.who===who),profile=w=>db.people.find(p=>p[0]===w)
+function thematic(c){return /唇|口红/.test(c)?subjects[0]:/眼|眉/.test(c)?subjects[1]:/遮瑕|隔离|底妆|粉饼|粉底|防晒/.test(c)?subjects[2]:/妆|腮红/.test(c)?subjects[3]:/穿搭/.test(c)?subjects[4]:subjects[5]}
+function refresh(){
+ notes=(source?imported:db.notes).map(x=>({...x,n:x.likes+x.saves+x.replies,group:thematic(x.cat)}));people=uniq(notes.map(x=>x.who));for(let w of people){let xs=of(w),m=median(xs);xs.forEach((x,i)=>Object.assign(x,{pos:i+1,base:m,share:x.saves/(x.n||1),ratio:m?x.n/m:0}))}
+ comments=source?[]:db.comments.map(x=>({...x,who:note(x.id).who}));selected=people.slice(0,3);compare=people.slice(0,2);who=group=kind=query=cmWho=tag='';onlyAsk=hot=false;limit=30;expanded=false;metric=trend='n';focusNote=''
+}
+const current=()=>notes.filter(x=>(!who||who===x.who)&&(!group||group===x.group)&&(!kind||kind===x.type))
+const allCom=()=>comments.filter(x=>(!tag||x.tag===tag)&&(!onlyAsk||x.ask)&&(!cmWho||cmWho===x.who)&&(!focusNote||focusNote===x.id))
+const fmt=(n,k)=>k==='ratio'?(n?n.toFixed(2)+'×':'—'):k==='share'?pc(n):num(n),btn=(s,action,ic='',cl='')=>`<button class="${cl}" onclick="${esc(action)}">${ic?ico(ic,16):''}${esc(s)}</button>`
+const opts=(items,v,all)=> (all?`<option value="">${all}</option>`:'')+items.map(x=>{let [k,s]=Array.isArray(x)?x:[x,x];return `<option value="${esc(k)}" ${k===v?'selected':''}>${esc(s)}</option>`}).join('')
+const select=(title,items,v,action,all)=>`<select aria-label="${title}" onchange="${esc(action)}">${opts(items,v,all)}</select>`
+const whoSel=()=>select('达人筛选',people,who,"who=this.value;expanded=false;render()",'全部达人')
+const cats=()=>uniq(notes.map(x=>x.group)),catSel=()=>select('品类筛选',cats(),group,"group=this.value;render()",'全部品类')
+const csvBtn=(s='导出数据')=>btn(s,'exportPage()','export','primary')
+const header=(title,sub,buttons='')=>`<div class="spread heading"><div><h1>${title}</h1><p class="sub">${sub}</p></div><div class="row actions">${buttons}</div></div>`
+const dot=c=>`<i class="dot" style="--c:${c}"></i>`
+function avatar(w){let c=colors[idFor(w)%colors.length]||colors[0];return `<span class="avatar" style="background:${c}18;color:${c}">${esc(w[0].toUpperCase())}</span>`}
+function info(t,s){let d=$('#modal');d.innerHTML=`<div class="spread boxHead"><h2>${esc(t)}</h2><button aria-label="关闭" class="icon" onclick="closePop()">${ico('close')}</button></div><div class="pad block">${s}</div>`;if(!d.open)d.showModal();d.scrollTop=0}
+function closePop(){$('#modal').close()}
+let tt
+function toast(s){clearTimeout(tt);let el=$('#toast');el.textContent=s;tt=setTimeout(()=>el.textContent='',2800)}
+function menu(on){document.body.classList.toggle('open',on)}
+function go(i,keep=false){closePop();page=i;menu(false);if(!keep){who=group=query=kind=cmWho=tag=focusNote='';onlyAsk=hot=expanded=false;topN=5;sortKey='ratio';limit=30}render();scrollTo(0,0)}
+function shell(){
+$('#side').innerHTML=`<div class="brand">${logo}<span>Peach <em>Radar</em></span></div>${[6,0,1,2,3,4,5].map(i=>(i===6?'<div class="sectionName">数据分析</div>':i===4?'<div class="sectionName">运营工具</div>':'')+`<button onclick="go(${i})" class="nav ${page===i?'active':''}" ${page===i?'aria-current="page"':''}>${ico(navI[i],19)}${navs[i]}${i===5?'<span class="badge">AI</span>':''}</button>`).join('')}<div class="railFoot"><button class="nav" onclick="manage()">${ico('db')}数据管理</button><button class="nav" onclick="help()">${ico('book')}指标说明</button><div class="profile"><span class="avatar">LS</span><div><b>刘诗雅</b><small>个人工作空间</small></div></div></div>`
+$('#top').innerHTML=`<button class="hamb icon" aria-label="打开菜单" onclick="menu(true)">${ico('menu',22)}</button><div class="row crumb">${page<4||page===6?'数据分析':'运营工具'}${ico('chev',15)}<strong>${navs[page]}</strong></div><button class="search end" aria-label="搜索笔记和达人" onclick="findPop()">${ico('search',17)}<span>搜索笔记、达人</span><kbd>/</kbd></button><span class="sep"></span><span class="stamp">${ico('clock',15)}${page===6?'本机记录':source?'本地导入数据':'数据快照　2026.12.29'}</span><button aria-label="指标说明" onclick="help()" class="icon">${ico('info',19)}</button>`}
+function render(){shell();$('#view').innerHTML=[home,authors,posts,insights,budget,writer,radarPage][page]();if(page===0)line();if(page===4)calc();if(page===5)writerOut()}
+function help(){info('指标与样本说明',`<div class="callout">${source?'正在查看自行导入的笔记。留言分析只对内置样本开放。':'2026 年 12 月 29 日记录 6 个小红书公开主页，各取 10 篇非置顶笔记，包含生活内容。数字为采样快照，不会实时更新。'}</div>`+[['互动量','点赞、收藏、评论三项之和，不代表互动人数。带「万」的公开点赞量按近似值换算。'],['收藏占比','收藏量除以总互动量，未使用曝光或阅读数据。'],['账号内倍数','单篇互动量 ÷ 该达人全部样本互动中位数。图中 01–10 是各自的主页展示顺序，不是日期。中位数为零时倍数不可用。'],['高互动口径','倍数达到 2 的笔记在本项目中标记为高互动。样本数、发布时间、投放与非美妆题材均会影响结果。'],['评论与品类','3 个账号各选 5 篇，每篇取默认排序中前 8 条非作者一级留言并匿名转述。品类按主品类归组，腮唇计入唇妆。'],['数据边界','作品集独立研究，无品牌合作或蒲公英后台权限。预算仅供演练。已导入的笔记和草稿只保存在当前浏览器。']].map(([a,b])=>`<h3>${a}</h3><p class="sm muted">${b}</p>`).join(''))}
+function spark(arr,c,i){let max=Math.max(1,...arr),p=arr.map((v,j)=>[j*96/(arr.length-1||1)+2,36-32*v/max]);let d=curve(p);return `<svg class="spark" viewBox="0 0 100 41" aria-hidden="true"><defs><linearGradient id="sp${i}" x2="0" y2="1"><stop stop-color="${c}" stop-opacity=".25"/><stop offset="1" stop-color="${c}" stop-opacity=".01"/></linearGradient></defs><path d="${d}V40H2Z" fill="url(#sp${i})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.3" stroke-linecap="round"/></svg>`}
+function curve(ps){return ps.map(([x,y],i)=>{if(!i)return 'M'+x+' '+y;let [a,b]=ps[i-1],u=(x-a)*.46;return `C${a+u},${b} ${x-u},${y} ${x},${y}`}).join(' ')}
+function home(){
+let xs=current(),w=uniq(xs.map(n=>n.who)),total=sum(xs,'n')
+return header('数据概览',`${source?'本地笔记库':'小红书美妆研究'}　·　${w.length} 位达人　·　${xs.length} 篇笔记`,whoSel()+catSel()+csvBtn())+(!xs.length?blank():`<div class="tiles">${['n','likes','saves','replies'].map((k,i)=>{
+let c=[colors[0],'#f05c81','#ff9b39',colors[2]][i],v=sum(xs,k),vals=Array.from({length:Math.min(10,Math.max(...xs.map(x=>x.pos)))},(_,j)=>sum(xs.filter(x=>x.pos===j+1),k))
+return `<section class="card tile" title="小图按前十个笔记展示顺位汇总"><div class="row"><span class="sym" style="background:${c}15;color:${c}">${ico(['pulse','heart','star','chat'][i],19)}</span><span class="sub">${['互动总量','点赞总量','收藏总量','评论总量'][i]}</span></div><div class="spread"><div class="num value">${num(v)}</div>${spark(vals,c,i)}</div><small>${i?'占总互动　'+pc(v/(total||1)):'篇均互动　'+num(Math.round(v/xs.length))}</small></section>`}).join('')}</div>
+<div class="charts"><section class="card"><div class="spread boxHead"><h2>达人互动表现</h2>${select('图表指标',Object.entries(fields).slice(0,4),trend,'trend=this.value;line()')}</div><div class="legend" id="legend"></div><div class="plot" id="plot"></div><div class="footnote">按各达人笔记展示顺位对比，${group?'保留原顺位，空位未纳入统计':'点击数据点查看笔记'}。</div></section>
+<section class="card"><div class="spread boxHead"><h2>笔记品类分布</h2><span class="tiny">按篇数</span></div>${ring(xs)}</section></div>
+<section class="card"><div class="spread boxHead"><div class="row"><h2>热门笔记排行</h2><span class="tag">TOP ${Math.min(topN,xs.length)}</span></div><div class="row wrap">${tabBar(['n','saves','replies'],metric,'metric')}${btn('查看全部',"sortKey=metric;hot=false;query='';go(2,true)",'','link')}</div></div>${table(sortBy(xs,metric).slice(0,topN),true)}</section><small>${source?'本地导入样本':'点赞以平台显示精度为准，汇总含约数。'}　${btn('查看统计口径','help()','','link')}</small>`)
+}
+function blank(){return '<div class="card blank">当前条件下没有匹配的笔记。<br>'+btn('清空筛选','go(page)')+'</div>'}
+function tabBar(keys,val,set){return '<div class="tabs">'+keys.map(k=>btn(fields[k],set+"='"+k+"';render()",'',val===k?'active':'')).join('')+'</div>'}
+function ring(xs){
+let data=subjects.map((s,i)=>({s,i,n:xs.filter(x=>x.group===s).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n),offset=0
+return `<div class="ringwrap"><div class="ring"><svg viewBox="0 0 108 108" aria-label="品类分布">${data.map(({s,i,n})=>{let a=n/xs.length*100,d=`<circle cx="54" cy="54" r="44" fill="none" stroke="${colors[i]}" stroke-width="14" pathLength="100" stroke-dasharray="${Math.max(.1,a-(data.length>1?.9:0))} 100" stroke-dashoffset="-${offset}" onclick="pickGroup(${i})"><title>${s} ${n} 篇</title></circle>`;offset+=a;return d}).join('')}</svg><div class="inner"><b class="num">${xs.length}</b><small>笔记总数</small></div></div><div class="ringkeys">${data.map(({s,i,n})=>`<button onclick="pickGroup(${i})">${dot(colors[i])}${s}<strong>${n}</strong><small>${pc(n/xs.length)}</small></button>`).join('')}</div></div>`}
+function pickGroup(i){group=subjects[i];sortKey='n';hot=false;query='';go(2,true)}
+function toggleSeries(i){if(who)return;let a=people[i];if(selected.includes(a)&&selected.length===1)return toast('至少保留一位达人');selected=selected.includes(a)?selected.filter(w=>w!==a):[...selected,a];line()}
+let pointRows=[]
+function line(){
+let el=$('#plot');if(!el||!el.clientWidth)return
+let available=uniq(current().map(x=>x.who)),names=who?[who]:selected.filter(w=>available.includes(w))
+if(!names.length)names=available.slice(0,1)
+$('#legend').innerHTML=available.slice(0,12).map(w=>`<button class="${names.includes(w)?'':'off'}" aria-pressed="${names.includes(w)}" onclick="toggleSeries(${idFor(w)})">${dot(colors[idFor(w)%9])}${esc(w)}</button>`).join('')
+let list=current().filter(x=>names.includes(x.who)&&x.pos<=10),W=el.clientWidth,H=innerWidth<741?194:innerWidth>=1490?253:226,L=47,R=W-17,T=14,B=H-30,max=Math.max(4,...list.map(x=>x[trend])),unit=Math.pow(10,Math.floor(Math.log10(max/4))),step=Math.ceil(max/4/unit*2)/2*unit,X=j=>L+(R-L)*j/9,Y=v=>B-(B-T)*v/(4*step)
+pointRows=Array.from({length:10},(_,j)=>list.filter(x=>x.pos===j+1))
+let svg=''
+for(let i=0;i<=4;i++){let y=Y(step*i);svg+=`<path stroke="#e6e9f2" stroke-dasharray="4 5" d="M${L} ${y}H${R}"/><text x="${L-9}" y="${y+4}" text-anchor="end">${step*i>=10000?num(step*i/1000)+'k':num(step*i)}</text>`}
+names.forEach(w=>{let i=idFor(w),c=colors[i%9],points=list.filter(x=>x.who===w).map(x=>[X(x.pos-1),Y(x[trend]),x.id])
+if(!points.length)return
+let path=curve(points)
+svg+=`<defs><linearGradient id="ar${i}" x2="0" y2="1"><stop stop-color="${c}" stop-opacity=".16"/><stop offset="1" stop-color="${c}" stop-opacity=".006"/></linearGradient></defs><path d="${path} V${B} H${points[0][0]}Z" fill="url(#ar${i})"/><path d="${path}" fill="none" stroke="${c}" stroke-width="2.5"/>`+points.map(([x,y,id])=>`<circle cx="${x}" cy="${y}" r="3.6" stroke-width="2" stroke="${c}" fill="white"/>`).join('')})
+pointRows.forEach((a,i)=>{let x=X(i),dx=(R-L)/18;svg+=`<text x="${x}" y="${H-6}" text-anchor="middle">${String(i+1).padStart(2,'0')}</text>`+(a.length?`<rect class="hit" tabindex="0" role="button" aria-label="第 ${i+1} 篇" x="${x-dx}" y="0" width="${2*dx}" height="${B+8}" fill="transparent" onmousemove="tip(${i})" onfocus="tip(${i})" onblur="clearTip()" onmouseleave="clearTip()" onkeydown="if(event.key==='Enter')atPoint(${i})" onclick="atPoint(${i})"/>`:'')})
+el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${svg}</svg>`
+}
+function clearTip(){$('.tip')?.remove()}
+function tip(i){if($('.tip')?.dataset.idx===String(i))return;clearTip();$('#plot').insertAdjacentHTML('beforeend',`<div class="tip" data-idx="${i}" style="${i<5?'left':'right'}:${Math.min(36,(i<5?i:9-i)*8+11)}%">顺位 ${i+1} · ${fields[trend]}${pointRows[i].map(x=>`<div class="spread"><span>${dot(colors[idFor(x.who)%9])} ${esc(x.who)}</span><b>${num(x[trend])}</b></div>`).join('')}</div>`)}
+function atPoint(i){clearTip();info('第 '+(i+1)+' 篇 · '+fields[trend],pointRows[i].map(x=>item(x,trend)).join(''))}
+window.addEventListener('resize',()=>{if(page===0)line()})
+
+function item(x,k='n'){return `<button class="listitem" onclick="detail('${x.id}')"><span>${esc(x.title)}</span><small>${x.id} · ${esc(x.who)}　${fields[k]} ${fmt(x[k],k)}</small></button>`}
+function table(xs,rank=false){if(!xs.length)return blank();return `<div class="scroll"><table><thead><tr><th>${rank?'排名':'编号'}</th><th>笔记标题</th><th>达人</th><th>品类</th>${['likes','saves','replies','n','ratio'].map(k=>`<th class="right">${fields[k]}</th>`).join('')}</tr></thead><tbody>${xs.map((x,i)=>`<tr data-open="${x.id}" onclick="detail('${x.id}')"><td>${rank?'<span class="rank r'+i+'">'+(i+1)+'</span>':x.id}</td><td><button class="titlecut" title="${esc(x.title)}">${esc(x.title)}</button></td><td><div class="row gap">${avatar(x.who)}${esc(x.who)}</div></td><td><span class="tag">${esc(x.cat)}</span></td>${['likes','saves','replies','n','ratio'].map(k=>`<td class="right num">${k==='ratio'?'<span class="chip '+(x.ratio>=2?'rose':'')+'">'+fmt(x[k],k)+'</span>':k==='n'?'<b>'+fmt(x[k],k)+'</b>':fmt(x[k],k)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function detail(id){let x=note(id),cs=comments.filter(c=>c.id===id),m=of(x.who).length
+info('笔记详情 · '+id,`<div class="spread wrap"><div class="row">${avatar(x.who)}${esc(x.who)}<span class="tag">${esc(x.type)}</span></div><small>${esc(x.date)}</small></div><h2>${esc(x.title)}</h2><div class="two">${['n','likes','saves','replies'].map(k=>`<div class="art"><small>${fields[k]}</small><h2>${fmt(x[k],k)}</h2></div>`).join('')}</div><div class="callout">账号样本共 ${m} 篇，互动中位数 ${num(x.base)}，本篇相对倍数 ${fmt(x.ratio,'ratio')}。收藏占比 ${pc(x.share)}。</div>${[['主品类',x.cat],['标题切入',x.hook],['封面',x.shot+' · '+x.style],['品牌线索',x.brand],['合作披露',x.ad]].map(([k,v])=>`<div class="spread sm"><span class="muted">${k}</span><span>${esc(v)}</span></div>`).join('')}<div class="row wrap">${btn('以此选题',"seed('"+id+"')",'magic','primary')}${cs.length?btn('查看 '+cs.length+' 条留言',"showComments('"+id+"')",'chat'):''}${x.url?`<a href="${esc(x.url)}" rel="noopener noreferrer" target="_blank" class="sm">原笔记 ${ico('go',14)}</a>`:''}</div>${x.url?'<small>原站可能要求登录。若链接失效，可按标题查找。</small>':''}`)}
+function findPop(){info('搜索笔记和达人','<input id="finder" onkeydown="if(event.key===&quot;Enter&quot;&&!event.isComposing&&radarId(this.value))radarFind(this.value)" placeholder="粘贴主页链接或输入笔记、达人" oninput="found(this.value)"><div class="block" id="found"></div>');$('#finder').focus();found('')}
+function match(x,t){return [x.id,x.title,x.who,x.hook,x.cat,x.brand,x.shot].join(' ').toLowerCase().includes(t.trim().toLowerCase())}
+function found(t){if(radarId(t)||/xiaohongshu\.com|xhslink\.com/i.test(t)){$("#found").innerHTML=btn("查询博主记录","radarFind(document.querySelector(\x27#finder\x27).value)","search","primary");return}let a=notes.filter(x=>match(x,t));$('#found').innerHTML=`<small>匹配 ${a.length} 篇笔记</small>`+a.slice(0,25).map(x=>item(x)).join('')+(a.length>25?btn('查看所有结果',"query=$('#finder').value;who=group=kind='';hot=false;go(2,true)"):'')}
+function bars(data,sub=false){let max=Math.max(...data.map(x=>x[1]),1);return '<div class="bars">'+data.map(([key,n,click],i)=>`<button class="bar" onclick="${esc(click)}"><span class="ellipsis">${esc(key)}</span><span class="track"><i style="background:${colors[i%9]};width:${n/max*100}%"></i></span><b class="num">${sub?pc(n):num(n)}</b></button>`).join('')+'</div>'}
+function authorChange(i){let w=people[i];compare=compare.includes(w)?compare.filter(a=>a!==w):compare.length<2?[...compare,w]:[compare[1],w];render()}
+function byAuthor(i){who=people[i];group=kind=query='';hot=false;go(2,true)}
+function authors(){
+return header('达人对比','选择两位达人，对比内容定位和互动表现。',csvBtn('导出达人表'))+`<div class="card scroll"><table><thead><tr><th>对比</th><th>达人</th><th>内容定位</th><th>粉丝</th><th>笔记数</th><th>互动中位数</th><th>收藏占比</th><th>高互动</th><th>笔记库</th></tr></thead><tbody>${people.map((w,i)=>{
+let a=of(w),p=source?null:profile(w)
+return `<tr><td><input type="checkbox" style="accent-color:var(--vio);width:17px;height:17px" aria-label="对比 ${esc(w)}" ${compare.includes(w)?'checked':''} onchange="authorChange(${i})"></td><td><div class="row">${avatar(w)}<b>${esc(w)}</b></div></td><td>${p?p[3]:esc(uniq(a.map(x=>x.cat)).slice(0,2).join(' / '))}</td><td>${p?p[1]:'—'}</td><td>${a.length}</td><td>${num(median(a))}</td><td>${pc(sum(a,'saves')/(sum(a,'n')||1))}</td><td>${a.filter(v=>v.ratio>=2).length} 篇</td><td>${btn('查看','byAuthor('+i+')','','link')}</td></tr>`}).join('')}</tbody></table></div><div class="two">${compare.map(w=>{
+let a=of(w),p=source?null:profile(w),x=sortBy(a,'n')[0];return `<div class="card pad block"><div class="row">${avatar(w)}<h2>${esc(w)}</h2><span class="chip end">图文 ${a.filter(x=>x.type==='图文').length} · 视频 ${a.filter(x=>x.type==='视频').length}</span></div>${p?['画面识别','选题方式','适用与局限'].map((t,i)=>`<h3>${t}</h3><p class="sm muted">${p[4+i]}</p>`).join(''):bars(uniq(a.map(x=>x.cat)).slice(0,7).map(c=>[c,a.filter(x=>x.cat===c).length,'byAuthor('+idFor(w)+')']))}<div class="hr"></div><h3>样本内最高互动</h3>${item(x)}</div>`
+}).join('')}${compare.length<2?'<div class="card blank">勾选上方达人加入对比</div>':''}</div>`}
+const filtered=()=>sortBy(current().filter(x=>(!hot||x.ratio>=2)&&match(x,query)),sortKey)
+function posts(){
+let a=filtered(),keys=keywords(a),example=!source&&who?db.studies[idFor(who)]:null
+return header('爆款笔记','高互动定义为单篇互动量达到作者样本中位数的 2 倍。',btn('导入样本','manage()','import')+csvBtn('导出筛选结果'))+`<div class="card pad block"><div class="filters">${whoSel()}${catSel()}${select('形式',['图文','视频'],kind,"kind=this.value;render()",'全部形式')}<input id="look" value="${esc(query)}" placeholder="搜索标题、品牌或编号" oninput="filterText(this)">${btn(hot?'仅看高互动 ✓':'仅看高互动','hot=!hot;render()','flame',hot?'primary':'')}${btn('重置','go(2)','','quiet')}</div><div class="row wrap gap"><small>标题关键词</small>${keys.map(([s,n])=>btn(s+' '+n,"query="+JSON.stringify(s)+";render()",'','mini')).join('')||'<small>暂无重复词</small>'}</div></div>
+${example?`<section class="card pad block"><div class="spread"><h2>${example[4]}</h2><span class="tag">账号案例 · 不随筛选变化</span></div><div class="two">${example[3].split(' 与 ').map(id=>item(note(id))).join('')}</div><div class="sm muted">${example[5]}${example[6]}</div><div class="callout">建议验证　${example[7]}</div></section>`:''}
+<section class="card"><div class="spread boxHead"><h2>笔记库 <small>${a.length} 篇</small></h2>${select('排序依据',Object.entries(fields).map(([k,v])=>[k,v+'降序']),sortKey,'sortKey=this.value;render()')}</div>${table(a.slice(0,expanded?a.length:20))}${a.length>20?'<div class="pad">'+btn(expanded?'收起':'显示全部 '+a.length+' 篇','expanded=!expanded;render()','','wide')+'</div>':''}</section>`}
+function filterText(el){query=el.value;if(el.matches(':focus')&&!el.composing){let pos=el.selectionStart;render();$('#look').focus();$('#look').setSelectionRange(pos,pos)}}
+document.addEventListener('compositionstart',e=>e.target.composing=true);document.addEventListener('compositionend',e=>{e.target.composing=false;if(e.target.id==='look')filterText(e.target)})
+function keywords(a){let terms=uniq(['口红','新手','遮瑕','价格','秋冬','全妆','合集','妆容','测评','眼影','试色','跟练','韩妆','好物','推荐','专业厕评','教程','穿搭','实测','底妆','平价','选择','唇釉','粉底','新品',...a.flatMap(x=>x.title.match(/[a-zA-Z]{3,}/g)||[]),...a.map(x=>x.cat)].filter(w=>w.length>1))
+let ranked=terms.map(w=>[w,a.filter(x=>x.title.toLowerCase().includes(w.toLowerCase())).length]).filter(x=>x[1]>1)
+if(ranked.length<3){let bag=new Map;for(let x of a){let s=x.title.match(/[\u4e00-\u9fff]{2,}/g)||[];for(let t of new Set(s.flatMap(v=>Array.from(v.slice(1),(c,i)=>v.slice(i,i+2))))){if(!terms.includes(t))bag.set(t,(bag.get(t)||0)+1)}}ranked.push(...[...bag].filter(([w,n])=>n>1))}
+return ranked.sort((a,b)=>b[1]-a[1]).slice(0,8)}
+function showComments(id){tag=cmWho='';focusNote=id;onlyAsk=false;go(3,true)}
+function insights(){
+if(source)return header('评论洞察','当前导入文件只包含笔记。')+'<section class="card blank">尚无对应评论，不混用其他账号的留言。<br>'+btn('切回内置研究样本','swap(0)')+'</section>'
+let a=allCom(),b=comments.filter(x=>(!cmWho||cmWho===x.who)&&(!focusNote||focusNote===x.id)&&(!onlyAsk||x.ask)),banks=uniq(comments.map(x=>x.who)),cards=[['当前留言',a.length],['明确主品诉求',a.filter(x=>x.ask).length],['直接问购买渠道',a.filter(x=>x.tag===db.tags[1]).length],['相关笔记',uniq(a.map(x=>x.id)).length]]
+return header('评论洞察','15 篇笔记 · 每篇前 8 条非作者一级留言 · 匿名转述',csvBtn('导出当前留言'))+`<div class="filters">${select('筛选达人',banks,cmWho,"cmWho=this.value;focusNote=tag='';render()",'全部达人')}${select('筛选笔记',uniq(comments.filter(x=>!cmWho||cmWho===x.who).map(x=>x.id)).map(id=>[id,id+' · '+note(id).title.slice(0,13)]),focusNote,"focusNote=this.value;tag='';render()",'全部笔记')}${select('需求类型',db.tags,tag,'tag=this.value;render()','全部需求')}${btn('仅看明确诉求',"onlyAsk=!onlyAsk;tag='';render()",'',onlyAsk?'primary':'')}${btn('重置','go(3)','','link')}</div><div class="tiles">${cards.map(([s,n])=>`<div class="card tile"><div class="sub">${s}</div><div class="value num">${n}</div></div>`).join('')}</div><div class="charts" style="align-items:start"><div class="card"><div class="spread boxHead"><h2>留言样本 <small>${a.length} 条</small></h2><span class="tiny">点击查看原笔记信息</span></div>${a.length?`<div class="scroll" style="max-height:590px"><table style="white-space:normal"><tbody>${a.map(x=>`<tr data-open="${x.id}" onclick="detail('${x.id}')"><td><button class="link">${x.id}</button><br><small>${esc(x.who)}</small></td><td>${esc(x.body)}${x.ask?'<br><small class="accent">明确诉求</small>':''}</td><td><span class="tag">${x.tag}</span></td></tr>`).join('')}</tbody></table></div>`:blank()}</div><div class="block"><div class="card pad block"><h2>留言类型分布</h2><small>分类前共 ${b.length} 条，点击筛选</small>${bars(db.tags.map((s,i)=>[s,b.filter(x=>x.tag===s).length,'tag=db.tags['+i+'];render()']).sort((a,b)=>b[1]-a[1]))}</div><div class="callout">每条留言归入一个主类。主品诉求可以是问色号、问涂法等，不等于成交。询问画面中其他商品的留言单列。</div>${a.length?btn('根据这些留言策划选题','fromComments()','magic','primary'):''}</div></div>`}
+
+const defaults=[5000,1800,1200,300,400,800,500,4,4],feeNames=['总预算上限','图文创作费','视频创作费','样品与寄递','统筹与审核','条件加热预留','风险预留','图文互动成本上限','视频互动成本上限']
+let fees=get('budget',defaults.slice()),briefTopic='橘朵缎光唇粉霜',feature='六色对比、薄涂与叠涂',audience='不确定色号的化妆新手',style='选购指南',seedId='',idea='',ideas=get('ideas',[]),basis=[],variant=0,method='',contextRows=[],lastPrompt='',running=false,localAI=false
+function budget(){return header('投放预算','橘朵缎光唇粉霜 · 独立模拟案例，金额为练习假设。',btn('恢复初始值','fees=defaults.slice();render()')+csvBtn('导出预算'))+`<div class="two" style="align-items:start"><div class="card pad col"><div class="spread"><h2>预算配置</h2><span class="tag">人民币 / 元</span></div>${fees.map((v,i)=>`${[1,5,7].includes(i)?'<div class="hr"></div>':''}<label class="money"><span>${feeNames[i]}</span><input type="number" min="0" max="10000000" step="0.01" required value="${v}" oninput="feeInput(this,${i})"></label>`).join('')}<small>编辑后自动保存到当前浏览器。创作费按一篇图文及一条视频计算。</small></div><div class="col" id="totals"></div></div>
+<h2>达人创作任务书</h2><div class="two">${[['fufuhulu','图文 · 8 张','橘朵缎光唇粉霜六色对照｜按编号找色号','5 篇样本中 11/40 条留言问型号或色号。用同一光线拍摄，封面六格编号，第 2–7 图逐一对应，末图做相近色对比。','问色号的非作者一级留言占比，同时观察阅读量与收藏。'],['夏夏金条','视频 · 约 40 秒','同一支唇粉霜，薄涂和叠涂差多少？','低价唇妆笔记 C01 有 2/8 条问渠道。前 3 秒展示对照，再拍原唇、刷头、取量和叠涂。主推品与配饰分开说明。','收藏数除以阅读量，另记录用量问题和互动成本。']].map(([w,t,l,ref,k],i)=>`<div class="card pad block"><div class="spread"><h3>${w}</h3><span class="chip">${t}</span></div><b>${l}</b><p class="sm muted">${ref}</p><div class="callout">观察指标　${k}</div>${btn('编辑选题',"budgetIdea("+i+")",'magic')}</div>`).join('')}</div><div class="notice">未向达人发出邀约。执行前需核实产品、报价、档期、披露和素材授权。复盘时请区分原生数据和加热数据。</div>`}
+function feeInput(el,i){fees[i]=el.validity.valid?Number(el.value):null;calc()}
+function feeResult(){let [cap,img,vid,kit,team,heat,risk,a,b]=fees,c=(kit+team)/2,used=img+vid+2*c,left=cap-used,rem=left-heat-risk;return {used,left,rem,each:[img+c,vid+c],target:[Math.ceil((img+c)/a-1e-10),Math.ceil((vid+c)/b-1e-10)]}}
+const yuan=n=>'¥'+n.toLocaleString('zh-CN',{maximumFractionDigits:2})
+function validFee(){return fees.every((v,i)=>Number.isFinite(v)&&v>=0&&(![0,7,8].includes(i)||v>0))}
+function calc(){if(!validFee())return $('#totals').innerHTML='<div class="notice">请检查金额。所有栏须填入非负金额，预算与成本上限需大于零。</div>'
+save('budget',fees)
+let {used,left,rem,each,target}=feeResult()
+$('#totals').innerHTML=`<div class="card sum pad block"><span class="sub">首轮预计支出</span><div class="huge num">${yuan(used)}</div><div style="display:flex;height:10px;border-radius:10px;background:#ffffff24;overflow:hidden">${fees.slice(1,7).map((n,i)=>`<span style="width:${pc(n/Math.max(fees[0],fees[0]-rem))};background:${colors[i]}" title="${feeNames[i+1]} ${yuan(n)}"></span>`).join('')}</div><div class="spread"><small>预算使用率</small><b>${pc(used/fees[0])}</b></div><div class="spread"><small>首轮后余额</small><b>${yuan(left)}</b></div><div class="spread"><small>扣除预留后余额</small><b>${yuan(rem)}</b></div></div><div class="${rem<-.001?'notice':'callout'}">${left<-.001?'首轮超支 '+yuan(-left)+'。请先下调创作或共同费用。':rem<-.001?'含预留后超支 '+yuan(-rem)+'，请调整预留或合作成本。':'首轮和预留均在预算内。加热资金需等效果评审后再决定是否使用。'}</div><section class="card pad block"><h2>达到成本目标所需的互动</h2>${each.map((n,i)=>`<div class="spread"><div><b>${i?'视频':'图文'} · ${yuan(n)}</b><p class="sub">每互动不超过 ${yuan(fees[7+i])}</p></div><b class="accent">至少 ${num(target[i])} 次</b></div>`).join('')}<small>样品和统筹费用均分。单篇成本除以互动成本上限后向上取整，结果为达标门槛。</small></section>`}
+function budgetIdea(i){briefTopic='橘朵缎光唇粉霜';feature=i?'取量、薄涂和叠涂效果':'六格编号与相近色对照';style=i?'步骤教学':'选购指南';audience=i?'想学涂法的化妆新手':'不确定色号的人';idea='';contextRows=[];seedId=source?'':i?'C01':'A01';go(5)}
+function seed(id){let x=note(id);seedId=id;briefTopic=(x.brand==='—'?'':x.brand)+x.cat;feature=x.hook+'、'+x.shot;audience='关注'+x.cat+'的读者';idea='';contextRows=[];go(5)}
+function fromComments(){contextRows=allCom().slice();let top=sortBy(uniq(contextRows.map(c=>c.id)).map(id=>({id,n:contextRows.filter(c=>c.id===id&&c.ask).length})),'n')[0];seedId=top.id;briefTopic=note(top.id).cat;feature=tag||uniq(contextRows.filter(c=>c.ask).map(c=>c.tag)).slice(0,3).join('、')||contextRows[0].tag;audience='需要'+feature+'信息的读者';idea='';go(5)}
+function tokens(t){let words=String(t).toLowerCase().match(/[a-z0-9]+|[\u4e00-\u9fff]+/g)||[];return words.flatMap(w=>/[a-z0-9]/.test(w)?[w]:[...w,...Array.from(w.slice(1),(c,i)=>w.slice(i,i+2))])}
+function rankIdeas(t){
+let docs=notes.map(x=>tokens([x.title,x.hook,x.cat,x.group,x.brand,...comments.filter(c=>c.id===x.id&&c.ask).map(c=>c.body)].join(' '))),df=new Map
+docs.forEach(d=>new Set(d).forEach(k=>df.set(k,(df.get(k)||0)+1)))
+function tf(arr){let m=new Map;arr.forEach(k=>m.set(k,(m.get(k)||0)+1));let norm=0;m.forEach((n,k)=>{let a=(1+Math.log(n))*(1+Math.log((docs.length+1)/((df.get(k)||0)+1)));m.set(k,a);norm+=a*a});m.forEach((n,k)=>m.set(k,n/Math.sqrt(norm)));return m}
+let q=tf(tokens(t))
+return sortBy(docs.map((d,i)=>{let val=0;tf(d).forEach((n,k)=>val+=n*(q.get(k)||0));let x=notes[i];return {x,val:x.id===seedId?2:val*(1+.08*Math.min(4,x.ratio))}}).filter(v=>v.val>.04),'val').slice(0,3).map(v=>v.x)}
+function setStyle(t){style=t}
+function writer(){return header('智能选题','从笔记和留言中找参考，生成可编辑的选题与文案。',btn('选题夹 · '+ideas.length,'library()','book')+csvBtn('导出策划表'))+`<div class="two" style="align-items:start"><section class="card pad col"><h2>创作需求</h2>${seedId?`<div class="callout spread wrap"><span>已关联 ${esc(seedId)} ${contextRows.length?'和 '+contextRows.length+' 条留言':''}</span>${btn('取消关联',"seedId='';contextRows=[];idea='';render()",'','link')}</div>`:''}<label>产品或主题<input id="product" maxlength="60" value="${esc(briefTopic)}" oninput="briefTopic=this.value"></label><label>卖点与待验证信息<textarea id="feature" rows="3" maxlength="400" oninput="feature=this.value">${esc(feature)}</textarea></label><label>目标读者<input value="${esc(audience)}" maxlength="80" oninput="audience=this.value"></label><label>内容风格${select('内容风格',['选购指南','步骤教学','对比测评','场景清单'],style,'setStyle(this.value)')}</label><div class="row wrap">${btn(idea?'换一版':'生成草稿','generate()','magic','primary')}${btn('复制 AI 提示词','promptCopy()','copy')}${localAI?btn('调用大模型','aiGenerate()','magic'):''}</div><small>本地模式使用 TF-IDF 检索、互动加权和写作模板，无需联网。${localAI?'调用大模型会将提示词发往 OpenAI，可能产生 API 费用。':'可复制提示词供大模型润色。本页未连接云端模型。'}</small></section><div id="out" class="col"></div></div>`}
+function prepare(){if(!briefTopic.trim()||!feature.trim()||!audience.trim()){toast('请补充主题、卖点和目标读者');return false}
+basis=rankIdeas(briefTopic+' '+feature+' '+audience);if(seedId&&note(seedId))basis=basis.filter(x=>x.group===note(seedId).group)
+let pool=contextRows.length?contextRows:comments.filter(c=>basis.some(x=>x.id===c.id))
+let signals=pool.filter(c=>c.ask),reasons=signals.slice(0,3).map(c=>c.body)
+lastPrompt='写一篇中文小红书美妆'+style+'。产品：'+briefTopic+'。读者：'+audience+'。待验证信息：'+feature+'。参考选题：'+basis.map(x=>x.title).join('；')+'。匿名问题：'+reasons.join('；')+'。仅参考问题，禁止照抄或杜撰价格功效与试用经历。给出标题、正文、分镜和互动提问。输出纯文本，300字内。'
+return reasons}
+function generate(){
+let clues=prepare();if(!clues)return
+let t=briefTopic.trim(),f=feature.trim(),a=audience.trim(),hooks=clues.length?clues[variant%clues.length]:'看完后能否判断它适不适合自己',s=variant++%3
+let versions={
+'选购指南':[[t+'怎么选？先看这张对照表','挑'+t+'之前，我会先看这几处',t+'选购笔记｜把容易混淆的地方标出来'],'把备选款按 A、B、C 编号，第一张图就放完整品名和差异。再把最接近的两款放在同一光线下，单独标出区别。','你最难区分的是哪两款？'],
+'步骤教学':[['第一次用'+t+'，这一步先别跳过',t+'从取量到上妆，一步一张图',t+'怎么用？拆开给你看'],'先拍使用前的状态，近距离展示一次取量。第一层完成后停一秒，再演示叠加过程。最后把容易失手的一步单独放大。','你最想看哪一步的慢动作？'],
+'对比测评':[[t+'对照实测｜一次只改一个条件','换个用法，'+t+'会有什么不同？',t+'近看和远看，差别在哪里？'],'把光线、拍摄角度和取量固定下来，只改变一个条件。左右标出 A、B 两组，记录相同点和差异，保留看不出区别的结果。','下次你想对照哪一种用法？'],
+'场景清单':[['带上'+t+'出门前，我会检查这几件事','通勤到下班｜'+t+'场景清单',t+'适合放进哪种化妆包？'],'从早上准备、白天补妆到晚上回看，按时间排三张图。每张只写当时的需求、用量和实际状态，没体验过的场景留白。','你会在哪个场景用它？']}[style]
+idea=versions[0][s]+'\n\n给'+a+'的一份'+style+'。这次重点看'+f+'。\n\n'+versions[1]+'\n\n'+(clues.length?'读者关注的问题（转述）：「'+hooks+'」。围绕它补一张细节图，标出使用条件和实测结果。':'最后放一张细节图，标出使用条件和实测结果。')+'\n\n'+versions[2]
+method='本地检索与模板';writerOut()}
+function writerOut(){
+if(!$('#out'))return
+$('#out').innerHTML=running?'<div class="card blank">正在生成文案…</div>':idea?`<div class="card pad block"><div class="spread"><h2>文案草稿</h2><span class="tag">${method}</span></div><textarea aria-label="文案草稿" rows="11" oninput="idea=this.value">${esc(idea)}</textarea><div class="row wrap">${btn('加入选题夹','stash()','plus','primary')}${btn('复制','copy(idea)','copy')}</div><small>发布前请补充实际体验，核实产品信息与合作披露。</small></div><section class="card pad block"><h3>匹配的样本</h3>${basis.map(x=>item(x)).join('')||'<small>没有强匹配内容，草稿由输入信息生成。</small>'}</section>`:`<section class="card pad block"><div class="row">${ico('magic',22)}<h2>选题起点</h2></div><div class="sub">点击笔记带入创作需求，或者直接填写自己的主题。</div>${(source?sortBy(notes,'ratio').slice(0,3):['A07','C10','D05'].map(note)).map(x=>`<button class="listitem" onclick="seed('${x.id}')"><small>${x.id} · ${esc(x.hook)} · ${fmt(x.ratio,'ratio')}</small>${esc(x.title)}</button>`).join('')}</section>`}
+function promptCopy(){if(prepare())copy(lastPrompt)}
+async function aiGenerate(){if(running||!localAI||!prepare())return;running=true;writerOut();try{let r=await fetch('/api/write',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:lastPrompt})});if(!r.ok)throw Error();idea=(await r.json()).text;method='OpenAI 大模型'}catch{toast('未能生成，请检查本机服务设置或改用本地草稿')}finally{running=false;writerOut()}}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('已复制')}catch{info('请手动复制','<textarea rows="12">'+esc(t)+'</textarea>');$('#modal textarea').select()}}
+function stash(){if(!idea.trim())return toast('文案不能为空');if(ideas.some(x=>x.text===idea))return toast('这份草稿已经保存');ideas.unshift({title:idea.split('\n')[0],product:briefTopic,feature,audience,style,text:idea,refs:basis.map(x=>x.id+' '+x.title).join(' / '),method});save('ideas',ideas);render();toast('已保存到选题夹')}
+function library(){info('选题夹 · '+ideas.length,ideas.length?ideas.map((x,i)=>`<div class="art"><small>${esc(x.product)} · ${esc(x.style)}</small><p class="sm">${esc(x.text)}</p><div class="row">${btn('复制','copy(ideas['+i+'].text)','copy')+btn('移除','removeIdea('+i+')','','quiet')}</div></div>`).join(''):'<div class="blank">生成草稿后，点击「加入选题夹」保存在这里。</div>')}
+function removeIdea(i){ideas.splice(i,1);save('ideas',ideas);render();library()}
+
+function csv(name,rows){let s=rows.map(row=>row.map(v=>{let x=String(v??'');return '"'+(typeof v==='string'&&/^\s*[=+@-]/.test(x)?"'":'')+x.replace(/"/g,'""')+'"'}).join(',')).join('\r\n')
+let a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\ufeff'+s],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='PeachRadar-'+name+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);toast('已生成 '+name+' CSV')}
+const columns=['达人','标题','点赞','收藏','评论','形式','品类','日期','标题切入','封面','品牌']
+function exportPage(){
+if(page===0||page===2){let a=page?filtered():current();if(!a.length)return toast('当前没有符合条件的记录');return csv(navs[page],[[...columns,'编号','互动量','收藏占比','账号内倍数','来源'],...a.map(x=>[x.who,x.title,x.likes,x.saves,x.replies,x.type,x.cat,x.date,x.hook,x.shot,x.brand,x.id,x.n,pc(x.share),fmt(x.ratio,'ratio'),x.url])])}
+if(page===1)return csv('达人对比',[['达人','粉丝显示','笔记数','互动中位数','收藏占比','高互动篇数','拍摄特征','选题方式'],...people.map(w=>{let a=of(w),p=source?[]:profile(w);return [w,p[1],a.length,median(a),pc(sum(a,'saves')/(sum(a,'n')||1)),a.filter(x=>x.ratio>=2).length,p[4],p[5]]})])
+if(page===3)return csv('匿名留言',[['编号','作者','原顺位','主类','匿名转述','明确主品诉求'],...allCom().map(x=>[x.id,x.who,x.pos,x.tag,x.body,x.ask?'是':'否'])])
+if(page===4){if(!validFee())return toast('请先检查金额');let {left,used,rem,target}=feeResult();return csv('模拟预算',[['模拟项目','人民币元或次数'],...fees.map((n,i)=>[feeNames[i],n]),['首轮支出',used],['首轮余额',left],['含预留后余额',rem],['图文所需互动',target[0]],['视频所需互动',target[1]]])}
+if(idea.trim()&&!ideas.some(x=>x.text===idea))stash()
+if(!ideas.length)return toast('请先生成并保存草稿')
+csv('选题策划表',[['标题','产品','卖点','目标读者','风格','文案','参考样本','方式'],...ideas.map(x=>Object.values(x))])}
+function manage(){menu(false);info('数据管理',`<div class="art"><h3>博主追踪 · 历史记录</h3>${btn("导入历史 CSV 或 JSON","radarImport()","import")}</div><div class="art"><h3>内置样本 · 2026.12.29</h3><p class="sub">6 位达人，60 篇笔记，120 条匿名留言。默认数据保留，导入后仍可切回。</p>${btn(source?'切回内置样本':'正在使用内置样本','swap(0)','','mini')}</div>${imported.length?`<div class="art"><b>本地数据 · ${imported.length} 篇笔记</b>${btn(source?'查看本地数据':'切换到本地数据','swap(1)')}</div>`:''}<h3>导入笔记 CSV</h3><p class="sm muted">请使用有权使用的公开样本，按达人主页顺序排列。UTF-8 编码，最多 1000 行。前五列必填，互动数须为非负整数。确认后将替换上次导入的数据。</p><div class="row wrap">${btn('下载模板',"csv('笔记导入模板',[columns,['示例达人','六色口红对比',105,25,7,'图文','唇妆','12-01','选色','局部对比','示例品牌']])",'export')}<input type="file" aria-label="选择 CSV" accept=".csv,text/csv" onchange="readCSV(this.files[0])"></div><div id="msg" role="status"></div>`)}
+function swap(v){source=v;save('source',!!v);seedId=idea='';contextRows=[];refresh();go(0)}
+function parseCSV(t){
+let rows=[],r=[],cell='',quoted=false
+for(let i=0;i<t.length;i++){let c=t[i];if(c==='"'){if(quoted&&t[i+1]==='"'){cell+='"';i++}else quoted=!quoted}else if(!quoted&&(c===','||c==='\n')){r.push(cell.trim());cell='';if(c==='\n'){if(r.some(Boolean))rows.push(r);r=[]}}else if(c!=='\r')cell+=c}
+if(quoted)throw Error('引号没有闭合');r.push(cell.trim());if(r.some(Boolean))rows.push(r)
+let head=rows.shift()||[];if(columns.slice(0,5).some(k=>!head.includes(k)))throw Error('缺少必填列，请使用模板');if(!rows.length||rows.length>1000)throw Error('需要 1 至 1000 条笔记')
+return rows.map((r,i)=>{let [who,title,l,s,c,type,cat,date,hook,shot,brand]=columns.map(k=>r[head.indexOf(k)]||'')
+if(!who||!title||who.length>50||title.length>250||![l,s,c].every(n=>/^\d{1,9}$/.test(n))||(type&&!['图文','视频'].includes(type)))throw Error('第 '+(i+2)+' 行内容不符合模板，请检查达人、标题、形式和整数')
+return {id:'U'+String(i+1).padStart(3,'0'),who,title,likes:+l,saves:+s,replies:+c,type:type||'未标注',cat:cat||'其他',date:date||'未标注',hook:hook||'未标注',shot:shot||'未标注',style:'未标注',brand:brand||'—',ad:'未核实',url:''}})}
+let pending=[]
+async function readCSV(f){let msg=$('#msg');if(!f)return;pending=[];try{if(f.size>1200000)throw Error('文件太大，请控制在 1.2 MB 内');pending=parseCSV(await f.text());msg.innerHTML=`<div class="callout block">已检查 ${pending.length} 条笔记，${uniq(pending.map(x=>x.who)).length} 位达人。${btn('确认导入并切换',"imported=pending;save('import',imported);swap(1)",'','primary')}</div>`}catch(e){msg.textContent=e.message}}
+
+
+// Creator history, a normalized boundary for local snapshots and authorized feeds.
+const radarRoot='https://www.xiaohongshu.com/user/profile/',radarDemo='0'.repeat(24),radarCols=['主页链接','达人','采样日','粉丝','笔记编号','标题','点赞','收藏','评论']
+const radarClean=v=>String(v??'').trim()
+function radarId(value){
+ const raw=radarClean(value)
+ if(/^[a-f\d]{24}$/i.test(raw))return raw.toLowerCase()
+ try{const u=new URL(raw);if(u.protocol==='https:'&&['xiaohongshu.com','www.xiaohongshu.com'].includes(u.host)&&!u.username&&!u.password)return u.pathname.match(/^\/user\/profile\/([a-f\d]{24})\/?$/i)?.[1].toLowerCase()||''}catch{}return ''
+}
+function radarParse(text,json=false){
+ let rows=[]
+ if(json){
+ const obj=JSON.parse(text.replace(/^\uFEFF/,''))
+ if(obj.schema!=='peach-radar/v1'||!Array.isArray(obj.records))throw Error('需要 peach-radar/v1 格式的 JSON')
+ rows=obj.records.map(r=>[r.profileUrl,r.name,r.observedAt,r.followers,r.noteId,r.title,r.likes,r.saves,r.comments])
+ }else{
+ let r=[],cell='',q=false
+ for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'){if(q&&text[i+1]==='"'){cell+='"';i++}else q=!q}else if(!q&&(c===','||c==='\n')){r.push(cell.trim());cell='';if(c==='\n'){if(r.some(Boolean))rows.push(r);r=[]}}else if(c!=='\r')cell+=c}
+ if(q)throw Error('引号没有闭合');r.push(cell.trim());if(r.some(Boolean))rows.push(r)
+ const cols=rows.shift()||[]
+ if(!radarCols.every(k=>cols.includes(k)))throw Error('缺少历史字段，请下载本页的记录模板')
+ rows=rows.map(r=>radarCols.map(k=>r[cols.indexOf(k)]))
+ }
+ if(!rows.length||rows.length>5000)throw Error('一次请导入 1 至 5000 行')
+ return rows.map((r,i)=>{
+ let [link,name,d,f,id,title,l,s,c]=r.map(radarClean),uid=radarId(link),int=x=>/^\d{1,9}$/.test(x)
+ if(!uid||uid===radarDemo||!name||name.length>50||!id||id.length>100||!title||title.length>250||[name,title,id].some(v=>/^[=+@-]/.test(v))||!/^\d{4}-\d\d-\d\d$/.test(d)||!Number.isFinite(Date.parse(d))||new Date(d).toISOString().slice(0,10)!==d||!int(f)||!int(l)||(s&&!int(s))||(c&&!int(c)))throw Error('第 '+(i+1)+' 条记录有误，请检查链接、日期和数字。全零 ID 仅供演示。')
+ return [uid,name,d,+f,id,title,+l,s===''?null:+s,c===''?null:+c]
+ })
+}
+const radarBuilt=db.people.flatMap(([name,f,id])=>db.notes.filter(n=>n.who===name).map(n=>[id,name,'2026-12-29',f,n.url.split('/').pop(),n.title,n.likes,n.saves,n.replies]))
+const case10='63247d190000000023027694'
+const caseThemes=['32 元全套新手妆','护手霜实测','假睫毛测评 · 8.9 元','假睫毛测评 · 9.8 元','护发精油测评','30 元内秋冬好物','新手套组','前桌彩妆情景','水光底妆','平价遮瑕测评','水光肌','平价彩妆测评','遮瑕教程','不同肤质定妆','均价 10 元彩妆','低至 2 元全套彩妆','浓妆情景','上镜妆','懒人妆','均价 5 元全套彩妆','新手底妆','淡颜妆','30 元 37 件彩妆','提亮方法','韩系妆教','新手眼线','小猫妆']
+const observed10=[199,216,204,237,1,8,1,62,17,57,33,6,6,133,91,709,1,152,19,354,9,11,230,2,286,9,77,15,29,46]
+const caseRows=observed10.map((n,i)=>[case10,'都依你','2026-12-29',621,i?'sample-20261229-'+(i+1):'6b322884000000001300a90b',caseThemes[i]?'主题 · '+caseThemes[i]:'样本 '+(i+1)+'（未记标题）',n,i?null:126,i?null:10])
+function quick10(id){
+ info('添加首期记录','<p>已识别主页 ID，当前没有实时采集接口。可直接填写有权使用的记录，无需制作文件。</p><form id="quickForm" class="block"><small>'+esc(id)+'</small>'+[['昵称','text'],['采样日期','date'],['粉丝数','number'],['笔记编号（后续沿用）','text'],['标题','text'],['点赞','number'],['收藏（选填）','number'],['评论（选填）','number']].map(([v,t],i)=>'<label style="display:grid;gap:5px">'+v+'<input type="'+t+'" name="v'+i+'" '+(i<6?'required ':'')+(t==='number'?'min="0" step="1"':'')+'></label>').join('')+'<p id="quickError" role="alert"></p><button class="primary">保存并查看</button></form>')
+ $('#quickForm').onsubmit=e=>{
+ e.preventDefault()
+ try{
+ const values=Array.from({length:8},(_,i)=>e.target.elements['v'+i].value.trim())
+ const record=Object.fromEntries(radarKeys.map((k,i)=>[k,i?values[i-1]:radarRoot+id]))
+ const rows=radarParse(JSON.stringify({schema:'peach-radar/v1',records:[record]}),true)
+ const prev=radarData.filter(r=>r[0]===id&&r[2]===values[1])
+ radarPending=radarMerge([...prev,...rows],radarData)
+ localStorage.setItem('pr5-history8',JSON.stringify(radarPending.rows))
+ radarData=radarPending.rows;radarDB=radarPending.index;radarPending=null;radarOpen(id);toast('已保存到本机')
+ }catch(ex){$('#quickError').textContent=ex.message}
+ }
+}
+
+const radarMock=['通勤唇色对比','底妆上脸测试','眼影搭配','遮瑕用量测试']
+const radarExample=[[1,800,[100,80,30]],[8,836,[152,92,38,101]],[15,855,[185,120,69,111]],[22,930,[247,156,137,135]]].flatMap(([d,f,likes],j)=>likes.map((l,i)=>[radarDemo,'桃子试色室','2026-12-'+String(d).padStart(2,'0'),f,'N'+(i+1),radarMock[i],l,Math.round(l*(.19+i*.04)),Math.round(l*.053)]))
+function radarIndex(records){
+ const all=new Map
+ for(let [uid,name,date,f,id,title,l,s,c] of [...radarBuilt,...radarExample,...caseRows.filter(r=>!records.some(x=>x[0]===case10&&x[2]===r[2])),...records]){
+ if(!all.has(uid))all.set(uid,new Map)
+ let days=all.get(uid)
+ if(!days.has(date))days.set(date,{name,f,notes:new Map,date})
+ let a=days.get(date)
+ if(a.name!==name||a.f!==f||a.notes.has(id))throw Error('同一账号的同日信息冲突或笔记编号重复，请检查 '+date+' 记录')
+ a.notes.set(id,{id,title,l,s,c})
+ }
+ return all
+}
+let radarData=get('history8',[]),radarDB=radarIndex(radarData),radarUID=get('last8',''),radarFrom='',radarTo='',radarField='l',radarPending=null
+if(!radarDB.has(radarUID))radarUID=radarBuilt[0][0]
+const radarDates=id=>[...radarDB.get(id).keys()].sort(),radarTypes={l:'点赞',s:'收藏',c:'评论'},radarSign=v=>v==null?'—':(v>0?'+':'')+num(v),radarFmt=v=>v==null?'—':typeof v==='string'?v:num(v)
+function radarResult(id,start,end,k){
+ const dates=radarDates(id),days=radarDB.get(id),b=dates.includes(end)?end:dates.at(-1),a=dates.includes(start)&&start<b?start:dates[dates.indexOf(b)-1],now=days.get(b),old=days.get(a)
+ const list=[...now.notes.values()].map(n=>{let before=old?.notes.get(n.id),v=before?.[k];return {...n,prior:v,seen:!!before,delta:v==null||n[k]==null?null:n[k]-v}}).sort((x,y)=>(y.delta??-Infinity)-(x.delta??-Infinity))
+ const both=list.filter(n=>n.delta!=null),d=both.length?sum(both,'delta'):null,base=sum(both,'prior')
+ const fans=old&&Number.isInteger(+old.f)&&Number.isInteger(+now.f)?now.f-old.f:null
+ return {id,a,b,now,old,dates,list,both,d,base,fans,k}
+}
+const radarState=()=>radarResult(radarUID,radarFrom,radarTo,radarField)
+function radarOpen(id){
+ if(!radarDB.has(id))return
+ radarUID=id;radarFrom=radarTo='';radarField='l';save('last8',id);go(6)
+}
+function radarFind(input){
+ const raw=input.trim(),id=radarId(raw)||radarId(raw.match(/https:\/\/(?:www\.)?xiaohongshu\.com\/user\/profile\/[a-f0-9]{24}(?![a-f0-9])/i)?.[0]||'')
+ let ids=[...radarDB.keys()].filter(k=>id?k===id:raw&&[...radarDB.get(k).values()].some(a=>a.name.toLowerCase().includes(raw.toLowerCase())))
+ if(ids.length===1)return radarOpen(ids[0])
+ let msg=!raw?'请输入博主昵称或标准主页链接。':id?'已识别链接，但当前数据库没有这个博主。可直接填写首条记录，也可以批量导入。':/xhslink\.com/i.test(raw)?'请先在浏览器中打开短链接，再复制展开后的主页地址。':ids.length?'多个账号匹配，请选择。':'没有匹配记录。请检查昵称，或使用浏览器中的完整主页链接。'
+ info('查询结果','<p>'+msg+'</p>'+ids.slice(0,40).map(k=>btn(radarDB.get(k).get(radarDates(k).at(-1)).name+' · '+k.slice(-6),"radarOpen('"+k+"')")).join('')+(id?btn('快速录入',"capOpen('"+id+"')",'plus'):'')+(ids.length?'':btn('导入历史记录','radarImport()','import','primary')))
+}
+function radarChoose(side,value){if(side==='to'){radarTo=value;radarFrom=''}else if(side==='from')radarFrom=value;else radarField=value;render()}
+function radarGraph(res){
+ let points=res.dates.map(d=>[d,radarDB.get(res.id).get(d).f])
+ if(points.length===1||points.some(p=>!Number.isFinite(+p[1]))){
+ return `<div class="rhOnce"><div>${ico('clock',24)}<b>${points.length===1?'已记录首期数据':'部分记录仅有约数'}</b></div><p>${points.length===1?'再次导入同一博主在其他日期的记录，即可查看粉丝变化和同篇笔记增量。':'保留平台显示的粉丝数，约数不参与精确涨粉计算。'}</p>${btn('试用多期模拟','radarOpen(radarDemo)','pulse')}</div>`}
+ let vals=points.map(p=>p[1]),lo=Math.min(...vals),hi=Math.max(...vals),gap=hi-lo||1,first=Date.parse(points[0][0]),span=Date.parse(points.at(-1)[0])-first
+ let ps=points.map(([d,f])=>[22+556*(Date.parse(d)-first)/span,hi===lo?76:128-104*(f-lo)/gap]),path='M'+ps.map(([x,y])=>x+','+y).join(' L')
+ return `<svg class="rhGraph" viewBox="0 0 600 153" role="img" aria-label="按实际采样日期排列的粉丝数"><defs><linearGradient id="rhGrad" x2="0" y2="1"><stop stop-color="#7365f1" stop-opacity=".24"/><stop offset="1" stop-color="#7365f1" stop-opacity=".015"/></linearGradient></defs>${[24,76,128].map(y=>`<path d="M22 ${y}H578" stroke="#e5e7f4" stroke-dasharray="4 5"/>`).join('')}<path d="${path}V144H22Z" fill="url(#rhGrad)"/><path d="${path}" stroke="#6559e7" fill="none" stroke-width="3"/>${ps.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${[res.a,res.b].includes(points[i][0])?6:3}" stroke="#fff" stroke-width="2" fill="#6559e7"><title>${points[i][0]} · ${points[i][1]}</title></circle>`).join('')}</svg><div class="rhMarks">${points.filter((p,i)=>[0,points.length-1].includes(i)||p[0]===res.a||p[0]===res.b||points.length<=4).map(([d,v])=>`<div><b>${num(v)}</b><small>${d}</small></div>`).join('')}</div>`
+}
+function radarPage(){
+ const r=radarState(),{id,dates,a,b,now,old,list,both,d,base,fans,k}=r,metricName=radarTypes[k],p=db.people.find(x=>x[2]===id),mock=id===radarDemo
+ const picks=[...radarDB.keys()].map(key=>[key,radarDB.get(key).get(radarDates(key).at(-1)).name+(key===radarDemo?' · 模拟':'')])
+ const card=(label,v,desc,c)=>`<div class="card rhStat"><div>${dot(c)}${label}</div><b>${v}</b><small>${desc}</small></div>`
+ const cnt=list.filter(n=>n.seen).length,complete=list.filter(n=>n.s!=null&&n.c!=null),total=complete.reduce((t,n)=>t+n.l+n.s+n.c,0)
+ let max=Math.max(1,...list.map(n=>n[k]||0)),rank=list.filter(n=>n[k]!=null).sort((x,y)=>y[k]-x[k]).slice(0,4)
+ return header('博主追踪','导入截图或文字建立档案，按昵称和主页链接查询。',btn('快速录入','capOpen()','plus','primary')+btn('导入历史','radarImport()','import'))+`<div class="rh">
+ <section class="card rhFind"><form onsubmit="event.preventDefault();radarFind(this.elements.q.value)">${ico('search',21)}<input name="q" aria-label="查询博主主页" placeholder="搜索已收录的链接或昵称" autocomplete="off"><button class="primary">查询博主</button></form><div class="row wrap">${select('已收录博主',picks,id,'radarOpen(this.value)')}${btn('多期模拟','radarOpen(radarDemo)','pulse','mini')}<span>${radarDB.size-1} 个账号 · 本地查询</span></div></section>
+ <div class="spread wrap"><div class="row">${avatar(now.name)}<div><h2>${esc(now.name)} <span class="rhSource">${mock?'模拟数据':(p||id===case10&&!radarData.some(x=>x[0]===id&&x[2]===b))&&b==='2026-12-29'?'内置样本':'本机导入'}</span></h2><small>${p?esc(p[3])+' · ':''}${dates.length} 个采样日${mock?' · 仅供功能演示':''}</small></div></div><div class="row wrap gap">${a?select('对照日期',dates.filter(t=>t<b),a,"radarChoose('from',this.value)")+'<span>至</span>':''}${select('当前日期',dates,b,"radarChoose('to',this.value)")}${btn('导出对比','radarReport()','export')}</div></div>
+ ${id===case10&&b==='2026-12-29'&&!radarData.some(x=>x[0]===id&&x[2]===b)?'<div class="callout">12 月 29 日留存样本 · 30 篇共 3,220 赞，点赞中位数 39.5。标题为主题简记，末三篇未记录标题。仅首篇有收藏和评论，其余 29 篇只记录点赞。下方互动合计仅含首篇。</div>':''}<div class="rhStats">${card('本期粉丝',radarFmt(now.f),fans==null?(old?'约数无法精确比较':'首次记录'):'较上期 '+radarSign(fans),colors[0])}${card('本期笔记',num(list.length),old?'两期共有 '+cnt+' 篇':'仅计收录笔记',colors[2])}${card('本期互动',complete.length?num(total):'—','赞藏评齐全 '+complete.length+' 篇',colors[1])}${card('同篇'+metricName+'变化',radarSign(d),base?'较对照期 '+(d>0?'+':'')+pc(d/base):both.length?'对照期为零，增幅不适用':'暂无可比数据',colors[3])}</div>
+ <div class="rhPanels"><section class="card pad"><div class="spread"><h2>粉丝记录</h2><small>全部采样日</small></div>${radarGraph(r)}</section>
+ <section class="card pad"><div class="spread"><h2>本期笔记排行</h2>${select('对比指标',Object.entries(radarTypes),k,"radarChoose('metric',this.value)")}</div>${rank.length?rank.map((n,i)=>`<div class="rhRank"><div><span title="${esc(n.title)}">${esc(n.title)}</span><b>${num(n[k])}</b></div><div><i style="width:${n[k]/max*100}%;background:${colors[[0,2,1,3][i]]}"></i></div></div>`).join(''):'<p class="sub">本期未提供该指标。</p>'}</section></div>
+ <section class="card"><div class="spread wrap pad"><div><h2>逐篇对照 · ${metricName}</h2><p class="sub">${old?'按笔记编号匹配，'+both.length+' 篇可比。仅本期出现或缺少指标的笔记不计入变化。':'当前是首期记录，暂无可比增量。'} 破折号表示数据不可用。</p></div>${btn('导出本期笔记','radarNotes()','export')}</div>
+ <div class="rhScroll"><table><thead><tr><th>标题</th><th>上期${metricName}</th><th>本期${metricName}</th><th>变化</th><th>本期赞藏评合计</th></tr></thead><tbody>${list.map(n=>`<tr><td>${esc(n.title)}</td><td>${old&&!n.seen?'未收录':radarFmt(n.prior)}</td><td>${radarFmt(n[k])}</td><td><b class="${n.delta>0?'rhUp':n.delta<0?'rhDown':''}">${radarSign(n.delta)}</b></td><td>${n.c==null||n.s==null?'—':num(n.l+n.s+n.c)}</td></tr>`).join('')}</tbody></table></div></section>
+ ${p?`<div class="card pad"><h2>原始样本中的运营特点</h2><p class="sub">${esc(p[4])}${esc(p[5])}</p></div>`:''}
+ <p class="sub">采样日不代表笔记发布日期。平台显示的“万”按近似值换算。导入记录仅保存在当前浏览器，可从“导入历史”备份。</p></div>`
+}
+
+
+
+function radarSources(){
+ info('数据来源与接入',`<div class="callout">按链接查找已收录的账号。当前没有连接外部实时数据服务，也不会请求小红书登录信息。</div>
+ <h3>已可用</h3><p>内置研究样本与模拟数据分开显示。历史导入支持 CSV 和标准 JSON，通过账号 ID、采样日和笔记编号匹配记录。</p>
+ <h3>待授权的数据服务</h3>
+ <p>千瓜、新红和蝉妈妈的小红书数据服务均未接入。使用前需核实数据来源、分析与存储许可、接口范围和费用。</p>
+ <p class="row wrap"><a target="_blank" rel="noopener noreferrer" href="https://openaccount.xiaohongshu.com/docs/scope">小红书授权范围</a><a target="_blank" rel="noopener noreferrer" href="https://www.qian-gua.com/Home/AllPrice">千瓜权益</a><a target="_blank" rel="noopener noreferrer" href="https://www.newrank.cn/article/detail/28896">新红说明</a><a target="_blank" rel="noopener noreferrer" href="https://www.chanmama.com/yunyingquan/article/540.html">蝉妈妈说明</a></p>
+ <p class="sub">后续可将获得许可的服务端结果映射为 peach-radar/v1，再通过同一校验和导入流程写入本机。模板为虚构示意，不含密钥。</p>
+ <div class="row wrap">${btn('下载 JSON 格式','radarJSON()','export')}${btn('导入历史','radarImport()','import','primary')}</div>`)
+}
+function radarReport(){
+ let {id,now,old,a,b,list,k}=radarState()
+ csv('逐篇对比'+(id===radarDemo?'模拟':''),[['账号ID','达人','对照日','本期日','上期粉丝','本期粉丝','笔记编号','标题','指标','上期','本期','变化','本期点赞','本期收藏','本期评论'],...list.map(x=>[id,now.name,a,b,old?.f,now.f,x.id,x.title,radarTypes[k],x.prior,x[k],x.delta,x.l,x.s,x.c])])
+}
+function radarNotes(){
+ let {id,now,list}=radarState(),rows=list.filter(x=>x.c!=null&&x.s!=null)
+ if(!rows.length)return toast('没有赞藏评齐全的笔记')
+ info('导出本期笔记',`<p>导出 ${rows.length} 篇完整笔记。另有 ${list.length-rows.length} 篇缺少收藏或评论，已排除。可在“数据管理”导入，用于其他页面的分析。</p>${btn('下载笔记 CSV','radarDownload();closePop()','export','primary')}`)
+}
+function radarDownload(){
+ let {id,now}=radarState()
+ csv('本期笔记'+(id===radarDemo?'模拟':''),[columns,...[...now.notes.values()].filter(x=>x.c!=null&&x.s!=null).map(x=>[now.name+(id===radarDemo?'（模拟）':''),x.title,x.l,x.s,x.c,'','','','','',''])])
+}
+const radarTemplate=radarExample.map(([uid,name,...rest])=>[radarRoot+'eeeeeeeeeeeeeeeeeeeeeeee','示例账号（模拟）',...rest])
+const radarKeys=['profileUrl','name','observedAt','followers','noteId','title','likes','saves','comments']
+function radarJSON(){
+ let records=radarTemplate.map(r=>Object.fromEntries(radarKeys.map((k,i)=>[k,r[i]])))
+ let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify({schema:'peach-radar/v1',records},null,2)],{type:'application/json'}));a.href=url;a.download='Peach-Radar-v1-模拟.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+function radarImport(){
+ radarPending=null
+ info('导入历史记录',`<div class="callout">仅使用获准统计和存储的记录。数据保存在当前浏览器，换设备前请导出备份。</div>
+ <p>同一账号可分次添加不同采样日。同一笔记请沿用固定编号。新文件如包含同账号同日记录，确认后将整日替换。内置样本日受保护。</p>
+ <p class="sub">UTF-8 CSV 或 peach-radar/v1 JSON，文件上限 2 MB，最多 5000 行。每篇每次一行，日期为 YYYY-MM-DD，粉丝及点赞填精确整数，未知的收藏和评论留空。</p>
+ <div class="row wrap">${btn('CSV 模板',"csv('追踪模板-模拟',[radarCols,...radarTemplate])",'export')}${btn('JSON 模板','radarJSON()','export')}${radarData.length?btn('备份本机记录',"csv('历史备份',[radarCols,...radarData.map(([id,...r])=>[radarRoot+id,...r])])",'db'):''}</div>
+ <input type="file" accept=".csv,.json" aria-label="选择历史文件" onchange="radarRead(this.files[0])"><div role="status" id="rhMsg"></div>
+ <p class="sub">与旧版笔记导入相互独立。与内置样本比较时，笔记编号采用原笔记链接中的 24 位 ID。模板示例仅供测试。</p>`)
+}
+function radarMerge(rows,existing){
+ const group=r=>r[0]+'_'+r[2],keys=new Set(rows.map(group))
+ if(radarBuilt.some(r=>keys.has(group(r))))throw Error('与内置样本同日，请核对采样日。')
+ const combined=existing.filter(r=>!keys.has(group(r))).concat(rows)
+ if(combined.length>5000)throw Error('本机记录总量超过 5000 行，未写入。')
+ return {id:rows[0][0],rows:combined,index:radarIndex(combined),replaced:new Set(existing.map(group).filter(k=>keys.has(k))).size,days:keys.size}
+}
+async function radarRead(f){
+ const box=$('#rhMsg');radarPending=null;box.textContent=''
+ if(!f)return
+ try{
+ if(f.size>2000000)throw Error('文件超过 2 MB')
+ const data=await f.text()
+ if(box!==$('#rhMsg'))return
+ const rows=radarParse(data,/\.json$/i.test(f.name)),p=radarMerge(rows,radarData)
+ radarPending=p
+ box.innerHTML=`<div class="art"><b>${uniq(rows.map(r=>r[0])).length} 个账号 · ${rows.length} 条记录</b><p>新增 ${p.days-p.replaced} 组，替换 ${p.replaced} 组同账号同日记录。${esc(rows[0][1])} · ${rows[0][2]}</p>${btn(p.replaced?'确认替换并保存':'确认导入','radarCommit()','import','primary')}</div>`
+ }catch(e){box.textContent=e instanceof SyntaxError?'JSON 格式错误，请使用模板。':e.message}
+}
+function radarCommit(){
+ if(!radarPending)return
+ let {id,rows,index}=radarPending
+ try{localStorage.setItem('pr5-history8',JSON.stringify(rows))}catch{$('#rhMsg').textContent='浏览器空间不足或存储被禁用，未写入。请先备份。';return}
+ radarData=rows;radarDB=index;radarPending=null;radarOpen(id);toast('历史已保存到当前浏览器')
+}
+
+page=6;refresh();render();$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&e.clientX!==0){let r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePop()}});document.onkeydown=e=>{if(e.key==='Escape')menu(false);if(e.key==='/'&&!$('#modal').open&&!e.target.matches('input,textarea,select')){e.preventDefault();findPop()}}
+
+const originals17=new Map();
+const cap={name:'',fans:'',link:'',date:'',text:'',rows:[],photos:[],busy:false}
+function capNumber(t){let m=String(t??'').replace(/[\s,，]/g,'').match(/^(\d+(?:\.\d+)?)([万wW亿]?)$/);if(!m)return '';let v=+m[1]*(m[2]==='亿'?1e8:m[2]?1e4:1);return Number.isInteger(Math.round(v))?String(Math.round(v)):''}
+function capHash(s){let h=2166136261;for(let c of s)h=Math.imul(h^c.codePointAt(0),16777619);return(h>>>0).toString(16).padStart(8,'0')}
+let layout13='auto',boost13=true
+const fix13=t=>t.normalize('NFKC').replace(/[ \t]*:[ \t]*/g,':').replace(/(?<=[\u3400-\u9fff]) +(?=[\u3400-\u9fff])/g,'').replace(/(?<=\d) *(?=[万亿])/g,'').replace(/\d[ \t]+\d(?=[ \t]+\d|[ \t]*$)/gm,v=>v.replace(/ /g,'')).replace(/^收:(?=\d|\n)/gm,'收藏:').replace(/^(昵称|标题|粉丝|收藏|评论)\s*·\s*/gm,'$1:').replace(/^[ \t]*(?:点|占|点賛|点替|点贊|占以|点赞数)[ \t]*[:·][ \t]*(?=\d|\n)/gm,'点赞:').replace(/^[ \t]*(?:标|標題)[ \t]*:/gm,'标题:').replace(/^[ \t]*(?:粉|粉絲|粉丝数)[ \t]*:/gm,'粉丝:').replace(/(\d[.\d,]*[万wW亿]?)\s*粉丝(?![:数])/g,'\n粉丝:$1\n').replace(/(\d[.\d,]*[万wW亿]?)\s*(人点赞|人收藏|条评论)/g,(_,v,l)=>'\n'+l.slice(1)+':'+v+'\n').replace(/(\d[万wW亿]?)[ \t]*(?=(?:点赞|收藏|评论)\s*[:\d])/g,'$1\n').replace(/^[ \t]*(昵称|博主|粉丝|标题|点赞|收藏|评论)[ \t]+(?=\S)/gm,'$1:').replace(/^([^\n]{2,70}?)\s*[♡♥❤]\ufe0f?\s*([\d.,万wW]+)$/gm,'$1|$2')
+function capParse(t,name=''){
+ let lines=fix13(t).split(/\r?\n/).map(s=>s.trim().replace(/(?<=[\u3400-\u9fff\d]) +(?=[\u3400-\u9fff\d])/g,'').replace(/\s*:\s*/g,':')).filter(Boolean)
+ let out={rows:[],name:'',fans:'',link:'',bad:0},seen=new Set
+ function add(title,l,s,c,id=''){
+ title=title.trim()
+ if(!title)return
+ let item=[title,...[l,s,c].map(capNumber),id],key=JSON.stringify(item)
+ if(!seen.has(key)){out.rows.push(item);seen.add(key)}else out.bad++
+ }
+ let obj={}
+ function flush(){if(obj.title)add(obj.title,obj.likes,obj.saves,obj.comments,obj.id);obj={}}
+ const typ={'昵称':'name','博主':'name','作者':'name','粉丝数':'fans','粉丝':'fans','标题':'title','笔记标题':'title','笔记编号':'id','点赞':'likes','点赞数':'likes','赞':'likes','获赞':'likes','收藏':'saves','收藏数':'saves','评论':'comments','评论数':'comments','主页链接':'link'}
+ let index=lines.findIndex(s=>s.includes('获赞与收藏'))
+ if(index>=0&&!name){
+ let count=new Map()
+ for(let j=index+2;j<lines.length;j++)if(capNumber(lines[j])&&!capNumber(lines[j-1]))count.set(lines[j-1],(count.get(lines[j-1])||0)+1)
+ let top=[...count].sort((a,b)=>b[1]-a[1])[0]
+ if(top&&top[1]>=2)out.name=top[0]
+ }
+ for(let i=0;i<lines.length;i++){
+ let line=lines[i],prev=lines[i-1]||'',next=lines[i+1]||''
+ if(line==='---'){flush();continue}
+ if(obj.title&&/^占:\d+$/.test(line)&&!obj.likes){obj.likes=line.slice(2);out.bad++;continue}
+ if(radarId(line)&&line.startsWith('https://')){out.link=line;continue}
+ let a=line.split(/[|｜\t]/).map(s=>s.trim())
+ if(a.length>=2&&capNumber(a[1])!==''&&a[0]!==name&&a[0]!==out.name){flush();add(...a);continue}
+ if((name||out.name)&&line.startsWith(out.name||name)&&prev&&capNumber(line.slice((out.name||name).length))){add(prev,line.slice((out.name||name).length));continue}
+ if(a.length===2&&prev&&(a[0]===name||a[0]===out.name)&&capNumber(a[1])){add(prev,a[1]);continue}
+ let fan=line.match(/([\d,.]+[万wW亿]?)粉丝/);if(fan){out.fans=capNumber(fan[1]);continue}
+ if(line==='粉丝'&&capNumber(prev)){out.fans=capNumber(prev);continue}
+ if(line===(out.name||name)&&capNumber(next)&&prev&&!/^(关注|笔记|收藏|置顶)$/.test(prev)){add(prev,next);i++;continue}
+ let m=line.match(/^(昵称|博主|作者|粉丝数?|标题|笔记标题|笔记编号|点赞数?|赞|获赞|收藏数?|评论数?|主页链接)(?::(.*)|(?=\d)(.+))$/)
+ if(m){let k=typ[m[1]],v=(m[2]||m[3]||'').trim();if(!v&&next&&!next.includes(':')){v=next;i++}
+ if(k==='name'||k==='link'){out[k]=v;continue}
+ if(k==='fans'){out.fans=capNumber(v);continue}
+ if(k==='title'&&obj.title)flush()
+ obj[k]=v;continue}
+ let pair=line.match(/^(.{2,80}?)\s*[♡♥❤]\s*([\d.,万wW]+)$/)
+ if(pair)add(pair[1],pair[2])
+ }
+ flush();return out
+}
+function capField(k,label,type='text'){return `<label>${label}<input type="${type}" value="${esc(cap[k])}" oninput="cap['${k}']=this.value"></label>`}
+function capOpen(link=''){
+ if(link)cap.link=link
+ if(!cap.date){let dt=new Date();cap.date=new Date(dt-dt.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+ info('快速录入 · 多列识别 4.0',`<div class="capMain"><div class="capGrid"><section><h3>截图或文字</h3><p class="sub">建议使用电脑端主页截图，保留昵称、粉丝和笔记底栏。图片仅在浏览器内处理，首次识别需加载约 21 MB 模型。</p>
+ <div class="row wrap">${btn('选取截图',"document.querySelector('#capFiles').click()",'import','primary')}${btn('填入模拟示例','capSample()')}<input id="capFiles" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden onchange="capImages(this.files)"></div>
+ <div class="row wrap gap"><select aria-label="截图布局" onchange="layout13=this.value">${opts([['auto','自动识别布局'],['desktop','电脑多列主页'],['full','单篇 / 整图'],['double','双列主页'],['left','只读左栏'],['right','只读右栏']],layout13)}</select><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" style="width:16px;height:16px" ${boost13?'checked':''} onchange="boost13=this.checked">增强小字</label>${btn('重新识别','retry13()','','mini')}</div><div id="capImgs"></div><textarea id="capText" aria-label="文字与识别原文" rows="9" placeholder="可直接粘贴截图，或输入文字：&#10;昵称：蜜桃试妆&#10;粉丝：835&#10;通勤唇色 | 298 | 37 | 12&#10;标题 | 点赞 | 收藏 | 评论 | 编号（选填）" oninput="cap.text=this.value">${esc(cap.text)}</textarea>
+ <div class="row wrap">${btn('从文字提取','capExtract()','magic','primary')}${btn('重新填表','refill13()')}${btn('清空草稿','capClear()')} </div><p id="capOcr" role="status" class="sub"></p></section>
+ <section><h3>校对博主和笔记</h3><p class="sub">逐项核对原图。留空的收藏和评论不会计为零。改原文后用“重新填表”替换笔记。</p>
+ ${cap.profilePreview?'<img alt="原图昵称" style="display:block;max-height:52px;max-width:100%;border-radius:6px" src="'+cap.profilePreview+'">':''}<div class="capPair">${capField('name','博主昵称')}${capField('fans','粉丝数')}${capField('date','采样日','date')}${capField('link','主页链接或 ID（选填）')}</div>
+ <div id="capRows"></div><div class="row wrap">${btn('添加笔记','cap.rows.push(["","","","",""]);capShow()','plus')}${btn('保存并查看档案','capStore()','db','primary')}</div><p class="sub">不填链接时按昵称建本机档案。跨期对比请沿用相同链接及笔记编号，未填编号时按标题匹配。</p><p role="alert" id="capMsg"></p></section></div></div>`)
+ capShow()
+ const zone=$('.capMain')
+ zone.ondragover=e=>e.preventDefault()
+ zone.ondrop=e=>{e.preventDefault();if(e.dataTransfer.files.length)capImages(e.dataTransfer.files)}
+ zone.onpaste=e=>{if(e.clipboardData.files.length){e.preventDefault();capImages(e.clipboardData.files)}}
+}
+function capShow(){
+ if(!$('#capRows'))return
+ $('#capImgs').innerHTML=cap.photos.map((p,i)=>`<a href="${p}" target="_blank" rel="noopener"><img src="${p}" alt="查看截图 ${i+1}"></a>`).join('')
+ $('#capRows').innerHTML=cap.rows.map((row,i)=>`<div class="capRow"><div class="spread"><b>笔记 ${i+1}</b>${btn('移除','cap.rows.splice('+i+',1);capShow()','','mini')}</div>${row.preview?'<img alt="原图标题，供核对" style="display:block;width:min(100%,420px);margin:8px 0;border-radius:5px" src="'+row.preview+'">':""}${row.map((s,j)=>`<label>${['标题','点赞','收藏','评论','编号'][j]}<input value="${esc(s)}" oninput="cap.rows[${i}][${j}]=this.value"></label>`).join('')}</div>`).join('')||'<div class="callout">等待提取。也可以直接添加笔记。</div>'
+}
+function capReset(){cap.profilePreview='';originals17.clear();files13=[];cap.photos.forEach(u=>URL.revokeObjectURL(u));Object.assign(cap,{rows:[],name:'',fans:'',link:'',photos:[],text:'',date:''})}
+function capClear(){if(!cap.busy&&confirm('清空本次未保存的草稿？')){capReset();capOpen()}}
+function capSample(){
+ if(cap.busy)return
+ if((cap.text||cap.rows.length||cap.link||cap.name)&&!confirm('用模拟示例替换当前草稿？'))return
+ capReset();cap.text='昵称：蜜桃试妆（模拟）\n粉丝：835\n春日唇色对比 | 298 | 37 | 12\n新手底妆教程 | 155 | 43 | 8\n眼影配色 | 87 | 16 | 4';capOpen();capExtract()
+}
+function capExtract(){if(cap.busy)return
+ let data=capParse(cap.text,cap.name)
+ let skipped=data.rows.filter(r=>/^[\d\s.，,]+$/.test(r[0]));data.rows=data.rows.filter(r=>!skipped.includes(r));data.bad+=skipped.length
+ if(data.name&&cap.name&&data.name!==cap.name){$('#capMsg').textContent='识别昵称与当前昵称不一致，请核对。';return}
+ let n=cap.rows.length
+ for(let row of data.rows)if(!cap.rows.some(r=>r[0]===row[0]&&r[4]===row[4])){row.preview=originals17.get(JSON.stringify(row.slice(0,2)));cap.rows.push(row)}
+ for(let key of ['name','fans','link'])if(!cap[key]&&data[key])cap[key]=data[key]
+ capOpen()
+ $('#capMsg').textContent=(cap.rows.length>n?'已添加 '+(cap.rows.length-n)+' 条，请核对原图后保存。':'没有提取出新笔记。请按示例整理文字或手动添加。')+(data.bad?' 已过滤纯数字标题或发现重复、模糊内容，请核对。':'')
+}
+let files13=[]
+function refill13(){
+ if(cap.busy)return
+ const result=capParse(cap.text,cap.name)
+ if(!result.rows.length){$('#capMsg').textContent='未找到完整笔记，已保留原表。请选择标题、数字分行的截图，或按示例输入。';return}
+ if(cap.rows.length&&!confirm('用原文中的笔记替换校对区？已手动修改的笔记会被替换。'))return
+ cap.rows=[];capExtract()
+}
+function retry13(){
+ if(cap.busy)return
+ if(!files13.length){$('#capOcr').textContent='请先选择截图。';return}
+ if(!confirm('按当前布局重读全部截图？原文及校对区的笔记将重新生成，账户资料保留。'))return
+ const batch=files13.slice()
+ cap.photos.forEach(u=>URL.revokeObjectURL(u));originals17.clear();files13=[];cap.photos=[];cap.text='';cap.rows=[];$('#capText').value='';capShow();capImages(batch)
+}
+function enhance13(cv,ctx){
+ const img=ctx.getImageData(0,0,cv.width,cv.height),px=img.data
+ let hist=new Uint32Array(256)
+ for(let i=0;i<px.length;i+=4){let v=(px[i]*77+px[i+1]*150+px[i+2]*29)>>8;hist[v]++;px[i]=v}
+ function quant(q){let sum=0;for(let i=0;i<256;i++){sum+=hist[i];if(sum>=q*cv.width*cv.height)return i}return 255}
+ const inverse=quant(.5)<100,low=quant(.018),hi=quant(.982)
+ const contrast=Math.min(2.4,Math.max(1.2,240/Math.max(1,hi-low)))
+ for(let i=0;i<px.length;i+=4){let value=inverse?255-px[i]:px[i];px[i]=px[i+1]=px[i+2]=(value-210)*contrast+220}
+ ctx.putImageData(img,0,0)
+}
+async function read13(img,mode,boost){
+ if(mode==='desktop'||mode==='auto'){
+ let cv=document.createElement('canvas')
+ cv.width=img.width;cv.height=img.height
+ if(img.width>=650&&img.height<=img.width*2&&img.width*img.height<=18000000){
+ const ctx=cv.getContext('2d');ctx.drawImage(img,0,0)
+ const raw=ctx.getImageData(0,0,img.width,img.height).data,px=new Uint8Array(img.width*img.height)
+ for(let i=0;i<px.length;i++)px[i]=raw[i*4+1]
+ const spec=grid15(px,img.width,img.height)
+ if(spec){
+ const head=spec.pieces.find(p=>p[0]==='name')||spec.pieces.find(p=>p[0]==='author0')
+ if(head&&cv.toDataURL){
+ const [,x,y,r,b]=head,small=document.createElement('canvas')
+ small.width=Math.ceil(r-x);small.height=Math.ceil(b-y)
+ small.getContext('2d').drawImage(cv,-Math.floor(x),-Math.floor(y))
+ cap.profilePreview=small.toDataURL()
+ }
+ const value=await desktopRead15(px,img.width,img.height,spec)
+ for(let [i,block] of value.split('---').slice(1).entries()){
+ const row=capParse(block).rows[0],part=spec.pieces.find(p=>p[0]==='title'+i)
+ if(!row||!part)continue
+ const [,x,y,u,v]=part,preview=document.createElement('canvas')
+ if(!preview.toDataURL)continue
+ preview.width=Math.ceil(u)-Math.floor(x);preview.height=Math.ceil(v)-Math.floor(y)
+ preview.getContext('2d').drawImage(cv,-Math.floor(x),-Math.floor(y))
+ originals17.set(JSON.stringify(row.slice(0,2)),preview.toDataURL())
+ }
+ return value
+ }
+ }
+ if(mode==='desktop')throw Error('未检测到完整卡片，请保留一整排封面、标题和点赞行，或改为整图识别。')
+ if(img.width>img.height*1.25)throw Error('未找到完整卡片。为防止错列，已暂停填表。请保留整排标题和下方点赞数，或手动选择整图模式。');mode='full'
+ }
+
+ const split=mode!=='full',width=split?Math.floor(img.width/2):img.width
+ const scale=Math.min(boost?Math.max(1.15,Math.min(2.6,1350/width)):1,3400/width)
+ const h=Math.max(1,Math.floor(3350/scale)),n=Math.ceil(img.height/h)
+ const cols=mode==='double'?[0,width]:mode==='right'?[width]:[0]
+ let result=[]
+ for(const x of cols){
+ let parts=[]
+ for(let y=0;y<img.height;y+=h){
+ const cv=document.createElement('canvas'),height=Math.min(h,img.height-y)
+ cv.width=Math.round(width*scale);cv.height=Math.round(height*scale)
+ const ctx=cv.getContext('2d',{willReadFrequently:true})
+ ctx.fillStyle='white';ctx.fillRect(0,0,cv.width,cv.height);ctx.imageSmoothingQuality='high'
+ ctx.drawImage(img,x,y,width,height,0,0,cv.width,cv.height)
+ if(boost)enhance13(cv,ctx)
+ const rgba=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data,gw=cv.width,gh=cv.height
+ const gray=new Uint8Array(gw*gh)
+ for(let i=0;i<gray.length;i++)gray[i]=rgba[i*4+1]
+ const bg=gray[0],ranges=bands15(gh,y=>{let count=0;for(let x=0;x<gw;x+=3)if(Math.abs(gray[y*gw+x]-bg)>70)count++;return count>2&&count<gw*.26},2)
+ for(let [a,b] of ranges.filter(([a,b])=>b-a>6&&b-a<130).slice(0,55))parts.push(await readLine18(gray.subarray(a*gw,b*gw),gw,b-a,bg))
+ cv.width=1;cv.height=1
+ }
+ if(parts.length)result.push(parts.join('\n'))
+ }
+ return result.join('\n---\n')
+}
+async function capImages(files){
+ if(cap.busy)return
+ 
+ let batch=Array.from(files)
+ if(batch.length+cap.photos.length>10){$('#capOcr').textContent='每次草稿最多 10 张。';return}
+ cap.busy=true;$('#capText').readOnly=true
+ const msg=s=>{if($('#capOcr'))$('#capOcr').textContent=s}
+ let errors=[]
+ try{for(let [i,file] of batch.entries()){
+ msg('正在本机识别 '+(i+1)+' / '+batch.length)
+ try{
+ if(file.size>15000000||!/^image\/(png|jpeg|webp)$/.test(file.type))throw Error('请选用 15 MB 以内的 PNG、JPG 或 WebP')
+ const img=await createImageBitmap(file)
+ cap.photos.push(URL.createObjectURL(file));files13.push(file);capShow()
+ let value
+ try{value=await read13(img,layout13,boost13)}finally{img.close()}
+ if(!value)throw Error('未识别到文字，可以切换增强模式重新识别')
+ cap.text+=(cap.text?'\n---\n':'')+value
+ if($('#capText'))$('#capText').value=cap.text
+ }catch(e){errors.push('第 '+(i+1)+' 张：'+e.message)}
+ }
+ }finally{cap.busy=false;if($('#capText')){$('#capText').readOnly=false;capExtract();msg(errors.join('；')||'识别完成。请核对昵称、万位数字和标题，未知项留空。');$('#capFiles').value=''}}
+}
+function capStore(){
+ const err=$('#capMsg')
+ try{
+ if(cap.busy)throw Error('请等截图识别结束。')
+ let name=cap.name.trim(),uid=radarId(cap.link)
+ if(!name||!cap.date||!capNumber(cap.fans)||!cap.rows.length)throw Error('请填写昵称、粉丝数和日期，至少添加一篇笔记。')
+ if(cap.link.trim()&&!uid)throw Error('请使用完整主页链接或 24 位 ID，也可以留空。')
+ if(!uid){
+ let ids=[...radarDB.keys()].filter(k=>k!==radarDemo&&[...radarDB.get(k).values()].some(d=>d.name===name))
+ if(ids.length>1)throw Error('昵称重复，请补充主页链接。')
+ uid=ids[0]||('facade00'+capHash(name)+capHash(name+'profile'))
+ }
+ let rows=cap.rows.map(([title,l,s,c,id],i)=>{
+ if(/^待补标题/.test(title)||!title.trim()||!capNumber(l)||(s.trim()&&!capNumber(s))||(c.trim()&&!capNumber(c)))throw Error('请核对第 '+(i+1)+' 篇的标题和数字。')
+ return {profileUrl:uid,name,observedAt:cap.date,followers:capNumber(cap.fans),noteId:id.trim()||'local-'+capHash(title.trim()),title:title.trim(),likes:capNumber(l),saves:capNumber(s),comments:capNumber(c)}
+ })
+ let add=radarParse(JSON.stringify({schema:'peach-radar/v1',records:rows}),true)
+ let old=radarData.filter(r=>r[0]===uid&&r[2]===cap.date)
+ const same=r=>add.some(v=>v[4]===r[4])
+ if(old.some(same)&&!confirm('部分笔记在同一天已有记录，是否更新这些笔记？'))return
+ let p=radarMerge([...old.filter(r=>!same(r)).map(r=>[uid,name,cap.date,+capNumber(cap.fans),...r.slice(4)]),...add],radarData)
+ localStorage.setItem('pr5-history8',JSON.stringify(p.rows))
+ radarData=p.rows;radarDB=p.index;radarUID=uid;radarFrom='';radarTo=cap.date;radarField='l';save('last8',uid);capReset();go(6);toast('已写入本机博主档案')
+ }catch(e){err.textContent=e.message}
+}
+function bands15(size,present,bridge=0){
+ const ans=[]
+ for(let i=0;i<size;i++)if(present(i)){
+ let a=ans.at(-1)
+ if(a&&i-a[1]<=bridge)a[1]=i+1;else ans.push([i,i+1])
+ }
+ return ans
+}
+function grid15(p,w,h){
+ const s=w/1920
+ let shades=new Uint32Array(256)
+ for(let i=0;i<w*h;i+=9)shades[p[i]]++
+ let bg=shades.indexOf(Math.max(...shades)),dark=bg<125
+ const ink=(x,y)=>Math.abs(p[y*w+x]-bg)>44
+ let dense=bands15(h,y=>{let n=0;for(let x=0;x<w;x+=4)if(ink(x,y))n++;return n>w*.105},Math.round(5*s)).filter(([a,b])=>b-a>w*.075)
+ if(!dense.length)return
+ let [top,end]=dense.sort((a,b)=>b[1]-b[0]-a[1]+a[0])[0]
+ let cols=bands15(w,x=>{let n=0;for(let y=top;y<end;y+=4)if(Math.abs(p[y*w+x]-bg)>12)n++;return n>(end-top)*.026},Math.round(9*s)).filter(([a,b])=>b-a>w*.095)
+ if(cols.length<3||cols.length>7||cols.some(([a,b])=>Math.abs(b-a-(cols[0][1]-cols[0][0]))>w*.035))return
+ function lines(x0,x1,y0,y1){
+ return bands15(Math.min(h,Math.floor(y1)),y=>{if(y<y0)return false;let n=0;for(let x=Math.floor(x0);x<x1;x++)if(ink(x,y))n++;return n>=Math.max(2,(x1-x0)*.015)},Math.ceil(s*2)).filter(([a,b])=>b-a>6*s)
+ }
+ let upper=lines(w*.422,w*.565,0,top*.91)
+ let title=upper.find(([a,b])=>b-a>=20*s&&b-a<65*s&&b<top*.54&&upper.some(([c,d])=>c>b&&c-b<41*s&&d-c<(b-a)*.95))
+ let pieces=[]
+ function span18(a,b,l,r,g){
+ return bands15(w,z=>{if(z<l||z>=r)return false;for(let y=a;y<b;y++)if(ink(z,y))return true;return false},Math.ceil(g*s))
+ }
+ if(title){
+ let [a,b]=title
+ let run=span18(a,b,w*.36,w*.612,18).find(([x,u])=>u>w*.418&&x<w*.51)
+ if(run)pieces.push(['name',run[0]-3*s,a-3*s,run[1]+3*s,b+3*s])
+ }
+ for(let [a,b] of upper.slice().reverse()){
+ if(a<top*.34||b-a>35*s)continue
+ let groups=span18(a,b,w*.397,w*.76,13)
+ if(groups.length<3||groups[0][0]>w*.49)continue
+ let hits=[]
+ for(let i=0;i<3;i++){
+ let [x,u]=groups[i]
+ let nums=bands15(w,z=>{if(z<x||z>=u)return false;for(let y=a;y<b;y++)if(dark?p[y*w+z]>207:p[y*w+z]<79)return true;return false},Math.ceil(5*s))[0]
+ if(nums&&nums[1]<u-8*s)hits.push([['following','fans','total'][i],nums[0]-1,a-3*s,nums[1]+1,b+3*s])
+ }
+ if(hits.length>=2&&hits.some(v=>v[0]==='fans')){pieces.push(...hits);break}
+ }
+
+ let cards=0
+ for(let [x,u] of cols){
+ let cw=u-x
+ let list=lines(x,u,end+cw*.026,Math.min(h,end+cw*.41))
+ let bottom=list.at(-1)
+ if(!bottom||list.length<2||bottom[0]-end<.16*cw)continue
+ let [a,b]=bottom
+ let right=bands15(w,z=>{if(z<x+.59*cw||z>=u)return false;for(let y=a;y<b;y++)if(ink(z,y))return true;return false},1)
+ if(right.length<2)continue
+ let heart=right[0],start=heart[1]+1
+ if(heart[1]-heart[0]<cw*.038||heart[1]-heart[0]>cw*.095)continue
+ pieces.push(['title'+cards,x+cw*.025,list[0][0]-4*s,u-cw*.025,list.at(-2)[1]+4*s,list.slice(0,-1)])
+ if(cards<3)pieces.push(['author'+cards,x+cw*.164,a-4*s,x+cw*.58,b+4*s])
+ pieces.push(['like'+cards,start,a,u-2*s,b])
+ cards++
+ }
+ if(!cards)return
+ return {dark,bg,cards,pieces,scale:Math.min(5,Math.max(1.2,2.2/s))}
+}
+function crop15(p,w,h,det,piece){
+ let [key,x,y,u,v]=piece
+ x=Math.max(0,Math.floor(x));y=Math.max(0,Math.floor(y));u=Math.min(w,Math.ceil(u));v=Math.min(h,Math.ceil(v))
+ const number=!/^(title|name|author)/.test(key),scale=det.scale*(number?1.45/2.2:key==='name'?.38:.71),pad=18
+ const W=Math.ceil((u-x)*scale)+2*pad,H=Math.ceil((v-y)*scale)+2*pad
+ const px=new Uint8ClampedArray(W*H).fill(255)
+ for(let j=pad;j<H-pad;j++)for(let i=pad;i<W-pad;i++){
+ let a=x+(i-pad)/scale,b=y+(j-pad)/scale,X=Math.floor(a),Y=Math.floor(b),f=a-X,g=b-Y
+ let z=Y*w+X,m=Math.min(h-1,Y+1)*w+X
+ let val=(p[z]*(1-f)+p[z+1]*f)*(1-g)+(p[m]*(1-f)+p[m+1]*f)*g
+ px[j*W+i]=255-(det.dark?val-det.bg:det.bg-val)*1.38
+ }
+  if(number){
+ let min=W,max=0
+ for(let i=0;i<px.length;i++)if(px[i]<140){min=Math.min(min,i%W);max=Math.max(max,i%W)}
+ let minY=H,maxY=0
+ for(let i=0;i<px.length;i++)if(px[i]<140){minY=Math.min(minY,Math.floor(i/W));maxY=Math.max(maxY,Math.floor(i/W))}
+ if(max>min&&max-min<(maxY-minY)*.91){
+ let gap=max-min+6,wide=W+gap*3,q=new Uint8ClampedArray(wide*H).fill(255)
+ for(let y=0;y<H;y++)for(let x=min;x<=max;x++)for(let k=0;k<4;k++)q[y*wide+x+k*gap]=px[y*W+x]
+ return {px:q,W:wide,H,repeat:true}
+ }
+ }
+ return {px,W,H}
+}
+
+
+
+async function desktopRead15(px,w,h,spec){
+ const results={}
+ let n=0
+ for(let part of spec.pieces){
+ n++;if($('#capOcr'))$('#capOcr').textContent='电脑主页 · 已分出 '+spec.cards+' 张卡片，识别区域 '+n+' / '+spec.pieces.length
+ const {px:gray,W,H,repeat}=join17(px,w,h,part[0].startsWith('title')?{...spec,scale:spec.scale*1.6/1.562}:spec,part),cv=document.createElement('canvas')
+ cv.width=W;cv.height=H
+ const ctx=cv.getContext('2d'),image=ctx.createImageData(W,H)
+ for(let i=0;i<gray.length;i++){image.data.fill(gray[i],4*i,4*i+3);image.data[4*i+3]=255}
+ ctx.putImageData(image,0,0)
+ let val=''
+ if(part[0].startsWith('title')&&part[5]){
+ for(let [a,b] of part[5]){
+ const left=Math.floor(part[1]),wide=Math.ceil(part[3])-left,height=b-a+4,raw=new Uint8Array(wide*height)
+ for(let j=0;j<height;j++)raw.set(px.subarray((a-2+j)*w+left,(a-2+j)*w+left+wide),j*wide)
+ val+=await readLine18(raw,wide,height,spec.bg)
+ }
+ }else val=await readLine18(gray,W,H)
+ let v=(val||'').replace(/\s+/g,'').replace(/[|｜]/g,' ')
+ if(!/^(title|name|author)/.test(part[0])){
+ v=v.normalize('NFKC')
+ if(repeat)v=/^(\d)\1{2,3}$/.test(v)?v[0]:''
+ else if(!/^[\d,]+(\.\d+)?[万wW亿]?$/.test(v))v=''
+ }
+ results[part[0]]=part[0].startsWith('title')?v.replace(/(\d)[·．](?=\d)/g,'$1.'):v
+ }
+ const f=results,lines=[]
+ const authors=[f.author0,f.author1,f.author2].filter(x=>x&&!/^\d+$/.test(x)&&x.length<28)
+ const repeated=authors.find(x=>authors.filter(v=>v===x).length>=2)
+ if(!f.name||/^(关注|已关注|私信|搜索)$/.test(f.name))f.name=repeated||''
+ if(f.name)lines.push('昵称：'+f.name)
+ if(f.fans)lines.push('粉丝：'+f.fans)
+ if(f.following)lines.push('关注：'+f.following)
+ if(f.total)lines.push('获赞与收藏：'+f.total)
+ for(let i=0;i<spec.cards;i++){
+ lines.push('---','标题：'+(f['title'+i]||'待补标题 '+(i+1)),'点赞：'+(f['like'+i]||'待核对'))
+ }
+ return lines.join('\n')
+}
+
+if(typeof location!=='undefined'&&['#scan-31','#scan-32','#scan'].includes(location.hash)){layout13='desktop';capOpen()}
+
+function join17(p,w,h,det,r){
+ let [key,x,y,u,v,lines]=r
+ if(!lines||lines.length!==2)return crop15(p,w,h,det,r)
+ let chunks=lines.map(([a,b])=>{
+ let l=Math.floor(x),right=Math.ceil(u)-1
+ function blank(z){for(let j=a;j<b;j++)if(Math.abs(p[j*w+z]-det.bg)>88)return false;return true}
+ while(l<right&&blank(l))l++
+ while(right>l&&blank(right))right--
+ return [l,right+1,a,b]
+ })
+ let W=chunks.reduce((n,[a,b])=>n+b-a+3,6),H=Math.max(...chunks.map(([,,a,b])=>b-a))+8,px=new Uint8Array(W*H).fill(det.bg),off=3
+ for(let [a,b,c,d] of chunks){
+ for(let j=c;j<d;j++)px.set(p.subarray(j*w+a,j*w+b),off+W*(j-c+Math.round((H-d+c)/2)))
+ off+=b-a+3
+ }
+ return crop15(px,W,H,det,[key,0,0,W,H])
+}
+
+</script></body></html>
